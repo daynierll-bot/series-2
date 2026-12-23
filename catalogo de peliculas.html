@@ -124,8 +124,61 @@
             font-weight: 600;
         }
 
+        /* Menú de géneros */
+        .menu-generos {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 1400px;
+            margin: 0 auto 30px;
+            padding: 12px 0;
+            background: var(--bg-dark);
+        }
+
+        .menu-generos a {
+            padding: 8px 14px;
+            border: 1px solid #333;
+            border-radius: 50px;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .menu-generos a:hover,
+        .menu-generos a:focus-visible { border-color: var(--accent); color: var(--text-main); }
+
+        /* Secciones por género */
+        html { scroll-behavior: smooth; }
+
+        .genero {
+            max-width: 1400px;
+            margin: 0 auto 50px;
+            scroll-margin-top: 120px; /* Para que el menú fijo no tape el título */
+        }
+
+        .genero h2 {
+            margin: 0 0 20px;
+            padding-left: 12px;
+            border-left: 4px solid var(--accent);
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .genero h2 span { color: var(--text-dim); font-size: 0.8em; font-weight: 400; }
+
+        #sinResultados { display: none; text-align: center; color: var(--text-dim); }
+
         @media (max-width: 480px) {
             .contenedor-principal { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .menu-generos { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+            .genero { scroll-margin-top: 80px; }
         }
     </style>
 </head>
@@ -138,518 +191,558 @@
     <div class="buscador-container">
         <input type="text" id="inputBusqueda" placeholder="Buscar una serie..." onkeyup="filtrarSeries()">
     </div>
-    <div class="contenedor-principal">
-        <div class="soporte"><a href="descripcion peliculas/terminator.html"><img src="img peliculas/terminator.jpg" alt="AHS" loading="lazy"></a><p>TERMINATOR SAGA (6 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas/harry potter.html"><img src="img peliculas/harry_potter_and_the_deathly_hallows_part_ii-477385286-large.jpg" alt="AHS" loading="lazy"></a><p> HARRY POTTER SAGA (8 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas/piratas del caribe.html"><img src="img peliculas/piratas.webp" alt="AHS" loading="lazy"></a><p>PIRATAS DEL CARIBE SAGA (5 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas/after.html"><img src="img peliculas/after-serie-after-1-edicion-actualizada.jpg" alt="AHS" loading="lazy"></a><p>AFTER SAGA (5 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas/jhon wick.html"><img src="img peliculas/jhon w.webp" alt="AHS" loading="lazy"></a><p>JHON WICK SAGA (4 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas/destino final.html"><img src="img peliculas/destino dinal.jpg" alt="AHS" loading="lazy"></a><p>DESTINO FINAL SAGA (6 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/transformers.html"><img src="img peliculas/Transformers-poster.webp" alt="AHS" loading="lazy"></a><p>TRANSFORMERS (7 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/scary movie.html"><img src="img peliculas/scary.webp" alt="AHS" loading="lazy"></a><p>SCARY MOVIE (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/maze runner.html"><img src="img peliculas/maze runner.jpg" alt="AHS" loading="lazy"></a><p>MAZE RUNNER (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/boyka.html"><img src="img peliculas/boyka.jpg" alt="AHS" loading="lazy"></a><p>INVICTO (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/godzilla.html"><img src="img peliculas/godzilla.jpg" alt="AHS" loading="lazy"></a><p>GODZILLA (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/terrifier.html"><img src="img peliculas/terrifier.jpg" alt="AHS" loading="lazy"></a><p>TERRIFIER (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/venom.html"><img src="img peliculas/VENOM.jpg" alt="AHS" loading="lazy"></a><p>VENOM (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/spiderman.html"><img src="img peliculas/The_Amazing_Spider_Man_Poster.webp" alt="AHS" loading="lazy"></a><p>SPIDERMAN (8 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/el conjuro.html"><img src="img peliculas/el conjuro.jpg" alt="AHS" loading="lazy"></a><p>EL CONJURO (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/love and monsters.html"><img src="img peliculas/amor y monstruos.jpg" alt="AHS" loading="lazy"></a><p>AMOR Y MONSTRUOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas/no miren arriba.html"><img src="img peliculas/no mires.jpg" alt="AHS" loading="lazy"></a><p>NO MIREN ARRIBA</p></div>
-        <div class="soporte"><a href="descripcion peliculas/suicide squad.html"><img src="img peliculas/suicide.jpg" alt="AHS" loading="lazy"></a><p>SUICIDE SQUAD (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/american pie.html"><img src="img peliculas/AmericanPie.webp" alt="AHS" loading="lazy"></a><p>AMERICAN PIE (9 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/damsel.html"><img src="img peliculas/Damsel-Movie-Poster-2023-Princess-Adventure.webp" alt="AHS" loading="lazy"></a><p>DAMSEL</p></div>
-        <div class="soporte"><a href="descripcion peliculas/estacion zombie.html"><img src="img peliculas/estacion zombi.jpg" alt="AHS" loading="lazy"></a><p>ESTACIÓN ZOMBIE (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/culpa.html"><img src="img peliculas/culpa 2.jpg" alt="AHS" loading="lazy"></a><p>CULPA MIA (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/aquaman.html"><img src="img peliculas/aquaman-poster.jpg" alt="AHS" loading="lazy"></a><p>AQUAMAN (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/avatar.html"><img src="img peliculas/Avatar.webp" alt="AHS" loading="lazy"></a><p>AVATAR (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/coraline.html"><img src="img peliculas/coraline.webp" alt="AHS" loading="lazy"></a><p>CORALINE</p></div>
-        <div class="soporte"><a href="descripcion peliculas/el hoyo.html"><img src="img peliculas/El_hoyo-454438870-large.jpg" alt="AHS" loading="lazy"></a><p>EL HOYO (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/titanes del pacifico.html"><img src="img peliculas/titanes-del-pacifico.webp" alt="AHS" loading="lazy"></a><p>TITANES DEL PACIFICO (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/sonic.html"><img src="img peliculas/SONIC.jpg" alt="AHS" loading="lazy"></a><p>SONIC (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/son como niños.html"><img src="img peliculas/SON COMO NINOS.jpg" alt="AHS" loading="lazy"></a><p>SON COMO NIÑOS (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/smile.html"><img src="img peliculas/SMILE.jpg" alt="AHS" loading="lazy"></a><p>SMILE (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/paul.html"><img src="img peliculas/Paul-801784289-mmed.jpg" alt="AHS" loading="lazy"></a><p>PAUL</p></div>
-        <div class="soporte"><a href="descripcion peliculas/oppenheimer.html"><img src="img peliculas/openheimer.jpg" alt="AHS" loading="lazy"></a><p>OPPENHEIMER</p></div>
-        <div class="soporte"><a href="descripcion peliculas/megalodon.html"><img src="img peliculas/megalodon.jpg" alt="AHS" loading="lazy"></a><p>MEGALODON (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/war machine.html"><img src="img peliculas/WAR MACHINE.jpg" alt="AHS" loading="lazy"></a><p>WAR MACHINE</p></div>
-        <div class="soporte"><a href="descripcion peliculas/los feos.html"><img src="img peliculas/Los_feos_-_Poster.webp" alt="AHS" loading="lazy"></a><p>LOS FEOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas/la bella y la bestia.html"><img src="img peliculas/LA BELLA  Y LA BESTIA.jpg" alt="AHS" loading="lazy"></a><p>LA BELLA Y LA BESTIA</p></div>
-        <div class="soporte"><a href="descripcion peliculas/it.html"><img src="img peliculas/it.jpg" alt="AHS" loading="lazy"></a><p>IT</p></div>
-        <div class="soporte"><a href="descripcion peliculas/frankestein.html"><img src="img peliculas/FRANK.jpg" alt="AHS" loading="lazy"></a><p>FRANKESTEIN</p></div>
-        <div class="soporte"><a href="descripcion peliculas/five nig.html"><img src="img peliculas/FIVE.webp" alt="AHS" loading="lazy"></a><p>FIVE NIGHTS AT FREDDY (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/until dawn.html"><img src="img peliculas/UNTIL DAWN.jpg" alt="AHS" loading="lazy"></a><p>UNTIL DAWN</p></div>
-        <div class="soporte"><a href="descripcion peliculas/ziam.html"><img src="img peliculas/ZIAM.jpg" alt="AHS" loading="lazy"></a><p>ZIAM</p></div>
-        <div class="soporte"><a href="descripcion peliculas/jurasic world.html"><img src="img peliculas/jurasic.jpg" alt="AHS" loading="lazy"></a><p>JURASIC WORLD (7 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/troll.html"><img src="img peliculas/troll.jpg" alt="AHS" loading="lazy"></a><p>TROLL (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/365 dias.html"><img src="img peliculas/365 dias.webp" alt="AHS" loading="lazy"></a><p>365 DIAS (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/2067.html"><img src="img peliculas/2067.jpg" alt="AHS" loading="lazy"></a><p>2067</p></div>
-        <div class="soporte"><a href="descripcion peliculas/la monja.html"><img src="img peliculas/la monja.jpg" alt="AHS" loading="lazy"></a><p>LA MONJA (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/creed.html"><img src="img peliculas/creed.jpg" alt="AHS" loading="lazy"></a><p>CREED (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/a prueba de hombres.html"><img src="img peliculas/BigStan.webp" alt="AHS" loading="lazy"></a><p>A PRUEBA DE HOMBRES</p></div>
-        <div class="soporte"><a href="descripcion peliculas/alvin y las ardillas.html"><img src="img peliculas/alvin.jpg" alt="AHS" loading="lazy"></a><p>ALVIN Y LAS ARDILLAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas/avengers.html"><img src="img peliculas/avengers.jpg" alt="AHS" loading="lazy"></a><p>AVENGERS (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/chappie.html"><img src="img peliculas/chappie.jpg" alt="AHS" loading="lazy"></a><p>CHAPPIE</p></div>
-        <div class="soporte"><a href="descripcion peliculas/distrito 9.html"><img src="img peliculas/Distrito_9-466894057-large.jpg" alt="AHS" loading="lazy"></a><p>DISTRITO 9</p></div>
-        <div class="soporte"><a href="descripcion peliculas/saw.html"><img src="img peliculas/saw.jpg" alt="AHS" loading="lazy"></a><p>SAW (10 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/wall street.html"><img src="img peliculas/lobo wall.jpg" alt="AHS" loading="lazy"></a><p>LOBO DE WALL STREET</p></div>
-        <div class="soporte"><a href="descripcion peliculas/estado electrico.html"><img src="img peliculas/estado electrico.jpg" alt="AHS" loading="lazy"></a><p>ESTADO ELECTRICO</p></div>
-        <div class="soporte"><a href="descripcion peliculas/goat.html"><img src="img peliculas/goat.jpg" alt="AHS" loading="lazy"></a><p>GOAT</p></div>
-        <div class="soporte"><a href="descripcion peliculas/golpe bajo.html"><img src="img peliculas/golpe bajo.jpg" alt="AHS" loading="lazy"></a><p>GOLPE BAJO</p></div>
-        <div class="soporte"><a href="descripcion peliculas/jumanji.html"><img src="img peliculas/jumanji.jpg" alt="AHS" loading="lazy"></a><p>JUMANJI (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/guerreras kpop.html"><img src="img peliculas/guerreras k pop.jpg" alt="AHS" loading="lazy"></a><p>LAS GUERRERAS KPOP</p></div>
-        <div class="soporte"><a href="descripcion peliculas/miss peregrine.html"><img src="img peliculas/peregrine.jpg" alt="AHS" loading="lazy"></a><p>MISS PEREGRINE Y LOS NIÑOS PECULIARES</p></div>
-        <div class="soporte"><a href="descripcion peliculas/peaky blinders.html"><img src="img peliculas/peaky.jpg" alt="AHS" loading="lazy"></a><p>PEAKY BLINDERS</p></div>
-        <div class="soporte"><a href="descripcion peliculas/resident evil.html"><img src="img peliculas/resident evil.jpg" alt="AHS" loading="lazy"></a><p>RESIDENT EVIL (7 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/romper el circulo.html"><img src="img peliculas/romper el circulo.jpg" alt="AHS" loading="lazy"></a><p>ROMPER EL CIRCULO</p></div>
-        <div class="soporte"><a href="descripcion peliculas/ted.html"><img src="img peliculas/ted.jpg" alt="AHS" loading="lazy"></a><p>TED (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/minecraft.html"><img src="img peliculas/minecraft.jpg" alt="AHS" loading="lazy"></a><p>MINECRAFT</p></div>
-        <div class="soporte"><a href="descripcion peliculas/willy wonka.html"><img src="img peliculas/wonka.jpg" alt="AHS" loading="lazy"></a><p>WILLY WONKA</p></div>
-        <div class="soporte"><a href="descripcion peliculas/san andres.html"><img src="img peliculas/falla de san.jpg" alt="AHS" loading="lazy"></a><p>LA FALLA DE SAN ANDRES</p></div>
-        <div class="soporte"><a href="descripcion peliculas/zombieland.html"><img src="img peliculas/zombieland.jpg" alt="AHS" loading="lazy"></a><p>ZOMBIELAND (2 PELICULA)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/como entrear a tu dragon.html"><img src="img peliculas/dragon.jpg" alt="AHS" loading="lazy"></a><p>COMO ENTRENAR A TU DRAGON</p></div>
-        <div class="soporte"><a href="descripcion peliculas/nowhere.html"><img src="img peliculas/nowhere.jpg" alt="AHS" loading="lazy"></a><p>NOWHERE</p></div>
-        <div class="soporte"><a href="descripcion peliculas/chucky.html"><img src="img peliculas/chucky.webp" alt="AHS" loading="lazy"></a><p>CHUCKY (7 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/rapidos.html"><img src="img peliculas/rapidos.jpg" alt="AHS" loading="lazy"></a><p>RAPIDOS Y FURIOSOS (11 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/jeeper.html"><img src="img peliculas/jepper.png" alt="AHS" loading="lazy"></a><p>JEEPERS CREEPERS (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/krampus.html"><img src="img peliculas/krampus.jpg" alt="AHS" loading="lazy"></a><p>KRAMPUS</p></div>
-        <div class="soporte"><a href="descripcion peliculas/moonfall.html"><img src="img peliculas/moonfall.jpg" alt="AHS" loading="lazy"></a><p>MOONFALL</p></div>
-        <div class="soporte"><a href="descripcion peliculas/se lo que hicieron el verano pasado.html"><img src="img peliculas/se lo que hicieron.jpg" alt="AHS" loading="lazy"></a><p>SE LO QUE HICIERON EL VERANO PASADO</p></div>
-        <div class="soporte"><a href="descripcion peliculas/gigantes de acero.html"><img src="img peliculas/gigantes de acero.jpg" alt="AHS" loading="lazy"></a><p>GIGANTES DE ACERO</p></div>
-        <div class="soporte"><a href="descripcion peliculas/verdad o reto.html"><img src="img peliculas/verdad o reto.jpg" alt="AHS" loading="lazy"></a><p>VERDAD O RETO</p></div>
-        <div class="soporte"><a href="descripcion peliculas/mad max.html"><img src="img peliculas/mad max.jpg" alt="AHS" loading="lazy"></a><p>MAD MAX (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/manotijeras.html"><img src="img peliculas/manotijeras.jpg" alt="AHS" loading="lazy"></a><p>MANOTIJERAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas/interestelar.html"><img src="img peliculas/interestelar.jpg" alt="AHS" loading="lazy"></a><p>INTERESTELAR</p></div>
-        <div class="soporte"><a href="descripcion peliculas/los ilusionistas.html"><img src="img peliculas/los ilusionistas.jpg" alt="AHS" loading="lazy"></a><p>LOS ILUSIONISTAS (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/la momia.html"><img src="img peliculas/la momia.jpg" alt="AHS" loading="lazy"></a><p>LA MOMIA (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/el ultimo exorcismo.html"><img src="img peliculas/el ultimo exorcismo.jpg" alt="AHS" loading="lazy"></a><p>EL ULTIMO EXORCISMO (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/gigolo por accidente.html"><img src="img peliculas/gigolo.jpg" alt="AHS" loading="lazy"></a><p>GIGOLO POR ACCIDENTE</p></div>
-        <div class="soporte"><a href="descripcion peliculas/dune.html"><img src="img peliculas/dune.jpg" alt="AHS" loading="lazy"></a><p>DUNE (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/la masacre de texas.html"><img src="img peliculas/la masacre de texas.jpg" alt="AHS" loading="lazy"></a><p>LA MASACRE DE TEXAS (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/animal.html"><img src="img peliculas/animal.jpg" alt="AHS" loading="lazy"></a><p>ANIMAL</p></div>
-        <div class="soporte"><a href="descripcion peliculas/prisionero de guerra.html"><img src="img peliculas/prisionero de guerra.jpg" alt="AHS" loading="lazy"></a><p>PRISIONERO DE GUERRA</p></div>
-        <div class="soporte"><a href="descripcion peliculas/el diablo viste a la moda.html"><img src="img peliculas/el diablo viste a la moda.jpg" alt="AHS" loading="lazy"></a><p>EL DIABLO VISTE A LA MODA (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/charlie y la fabrica de chocolate.html"><img src="img peliculas/CHARLIE.jpg" alt="AHS" loading="lazy"></a><p>CHARLIE Y LA FABRICA DE CHOCOLATE</p></div>
-        <div class="soporte"><a href="descripcion peliculas/fall.html"><img src="img peliculas/VERTIGO.jpg" alt="AHS" loading="lazy"></a><p>FALL</p></div>
-        <div class="soporte"><a href="descripcion peliculas/la llorona.html"><img src="img peliculas/LA LLORONA.jpg" alt="AHS" loading="lazy"></a><p>LA LLORONA</p></div>
-        <div class="soporte"><a href="descripcion peliculas/la fiesta de salchichas.html"><img src="img peliculas/LA FIESTA DE LAS SALCHICHAS.jpg" alt="AHS" loading="lazy"></a><p>LA FIESTA DE LAS SALCHICHAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas/megan.html"><img src="img peliculas/MEGAN.jpg" alt="AHS" loading="lazy"></a><p>MEGAN (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/rampage.html"><img src="img peliculas/RAMPAGE.jpg" alt="AHS" loading="lazy"></a><p>RAMPAGE</p></div>
-        <div class="soporte"><a href="descripcion peliculas/camino equivocado.html"><img src="IMAGEN PELICULAS 2/camino equivocado.jpg" alt="AHS" loading="lazy"></a><p>CAMINO EQUIVOCADO (7 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/las cronicas de narnia.html"><img src="IMAGEN PELICULAS 2/las cronicas.jpg" alt="AHS" loading="lazy"></a><p>LAS CRONICAS DE NARNIA  (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas/deadpool.html"><img src="IMAGEN PELICULAS 2/deadpool.jpg" alt="AHS" loading="lazy"></a><p>DEADPOOL (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/pixeles.html"><img src="IMAGEN PELICULAS 2/pixeles.jpg" alt="AHS" loading="lazy"></a><p>PIXELES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/malefica.html"><img src="IMAGEN PELICULAS 2/malefica.jpg" alt="AHS" loading="lazy"></a><p>MALEFICA (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/el aro.html"><img src="IMAGEN PELICULAS 2/el aro.jpg" alt="AHS" loading="lazy"></a><p>EL ARO (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/hansel y gretel.html"><img src="IMAGEN PELICULAS 2/hansel y grtel.jpg" alt="AHS" loading="lazy"></a><p>HANSEL Y GRETEL CAZADORES DE BRUJAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/beetlejuice.html"><img src="IMAGEN PELICULAS 2/beetlejuice.jpg" alt="AHS" loading="lazy"></a><p>BEETLEJUICE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/la ballena.html"><img src="IMAGEN PELICULAS 2/la ballena.jpg" alt="AHS" loading="lazy"></a><p>LA BALLENA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/soy leyenda .html"><img src="IMAGEN PELICULAS 2/soy leyenda.jpg" alt="AHS" loading="lazy"></a><p>SOY LEYENDA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/rebel moon.html"><img src="IMAGEN PELICULAS 2/rebel moon.jpg" alt="AHS" loading="lazy"></a><p>REBEL MOON (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/nuemro 9.html"><img src="IMAGEN PELICULAS 2/9.jpg" alt="AHS" loading="lazy"></a><p>NUMERO 9</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/alicia en el pais de las maravillas.html"><img src="IMAGEN PELICULAS 2/alicia.jpg" alt="AHS" loading="lazy"></a><p>ALICIA EN EL PAIS DE LAS MARAVILLAS (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/alita.html"><img src="IMAGEN PELICULAS 2/alita battle angel.jpg" alt="AHS" loading="lazy"></a><p>ALITA BATTLE ANGEL</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/wicked.html"><img src="IMAGEN PELICULAS 2/wicked.jpg" alt="AHS" loading="lazy"></a><p>WICKED (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/toghether.html"><img src="IMAGEN PELICULAS 2/together.jpg" alt="AHS" loading="lazy"></a><p>TOGETHER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/winnie poo.html"><img src="IMAGEN PELICULAS 2/winnie pooh.jpg" alt="AHS" loading="lazy"></a><p>WINNIE POOH MIEL Y SANGRE (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/enola holmes.html"><img src="IMAGEN PELICULAS 2/enola.jpg" alt="AHS" loading="lazy"></a><p>ENOLA HOLMES (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/las vacaciones de mr been.html"><img src="IMAGEN PELICULAS 2/las vacaciones.jpg" alt="AHS" loading="lazy"></a><p>LAS VACACIONES DE MR BEEN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/la sociedad de las nieves.html"><img src="IMAGEN PELICULAS 2/la sociedad de las nieves.jpg" alt="AHS" loading="lazy"></a><p>LA SOCIEDAD DE LAS NIEVES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/guerra mundial z.html"><img src="IMAGEN PELICULAS 2/guerra mundial z.jpg" alt="AHS" loading="lazy"></a><p>GUERRA MUNDIAL Z</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/equipo demolición.html"><img src="IMAGEN PELICULAS 2/equipo demolicion.jpg" alt="AHS" loading="lazy"></a><p>EQUIPO DEMOLICIÓN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/escape room.html"><img src="IMAGEN PELICULAS 2/escape room.jpg" alt="AHS" loading="lazy"></a><p>ESCAPE ROOM (2 PELICULAS)</p></div> 
-        <div class="soporte"><a href="descripcion peliculas 2/el gran hotel budapest.html"><img src="IMAGEN PELICULAS 2/gran hotel.jpg" alt="AHS" loading="lazy"></a><p>EL GRAN HOTEL BUDAPEST</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/percy jackson.html"><img src="IMAGEN PELICULAS 2/percy jackson.jpg" alt="AHS" loading="lazy"></a><p>PERCY JACKSON (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/dioses de egipto.html"><img src="IMAGEN PELICULAS 2/dioses de egipto.jpg" alt="AHS" loading="lazy"></a><p>DIOSES DE EGIPTO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/subservience.html"><img src="IMAGEN PELICULAS 2/subservience.jpg" alt="AHS" loading="lazy"></a><p>SUBSERVIENCE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/crepusculo.html"><img src="IMAGEN PELICULAS 2/crepusculo.webp" alt="AHS" loading="lazy"></a><p>CREPUSCULO (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/la sustancia.html"><img src="IMAGEN PELICULAS 2/la sustancia.jpg" alt="AHS" loading="lazy"></a><p>LA SUSTANCIA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/cumbres borrascosas.html"><img src="IMAGEN PELICULAS 2/cumbres.jpg" alt="AHS" loading="lazy"></a><p>CUMBRES BORRASCOSAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/donde estan las rubias.html"><img src="IMAGEN PELICULAS 2/donde estan las rubias.jpg" alt="AHS" loading="lazy"></a><p>DONDE ESTAN LAS RUBIAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/splice.html"><img src="IMAGEN PELICULAS 2/splice.jpg" alt="AHS" loading="lazy"></a><p>SPLICE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/mi amigo el gigante.html"><img src="IMAGEN PELICULAS 2/mi buen amigo el gigante.jpg" alt="AHS" loading="lazy"></a><p>MI BUEN AMIGO EL GIGANTE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/a dos metros de ti.html"><img src="IMAGEN PELICULAS 2/a dos metros de ti.jpg" alt="AHS" loading="lazy"></a><p>A DOS METROS DE TI</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/alerta roja.html"><img src="IMAGEN PELICULAS 2/alerta roja.jpg" alt="AHS" loading="lazy"></a><p>ALERTA ROJA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/amor fuera de tiempo.html"><img src="IMAGEN PELICULAS 2/amor fuera de tiempo.jpg" alt="AHS" loading="lazy"></a><p>AMOR FUERA DE TIEMPO (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/el hombre del norte.html"><img src="IMAGEN PELICULAS 2/el hombre del norte.jpg" alt="AHS" loading="lazy"></a><p>EL HOMBRE DEL NORTE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/f1.html"><img src="IMAGEN PELICULAS 2/f1.jpg" alt="AHS" loading="lazy"></a><p>FORMULA 1</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/los juegos del hambre.html"><img src="IMAGEN PELICULAS 2/los juegos del hambre.jpg" alt="AHS" loading="lazy"></a><p>LOS JUEGOS DEL HAMBRE (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/mi año en oxford.html"><img src="IMAGEN PELICULAS 2/mi año en oxford.jpg" alt="AHS" loading="lazy"></a><p>MI AÑO EN OXFORD</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/pinocho.html"><img src="IMAGEN PELICULAS 2/pinocho.jpg" alt="AHS" loading="lazy"></a><p>PINOCHO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/la novia cadaver.html"><img src="IMAGEN PELICULAS 2/la novia cadaver.jpg" alt="AHS" loading="lazy"></a><p>LA NOVIA CADAVER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/gladiator.html"><img src="IMAGEN PELICULAS 2/Gladiator-368149580-large.jpg" alt="AHS" loading="lazy"></a><p>GLADIADOR (2 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/lamboghini.html"><img src="IMAGEN PELICULAS 2/lambo.jpg" alt="AHS" loading="lazy"></a><p>LAMBORGHINI</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/the talk of devorah.html"><img src="IMAGEN PELICULAS 2/the talking.jpg" alt="AHS" loading="lazy"></a><p>THE TAKING OF DEBORAH LOGAN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/abigail.html"><img src="IMAGEN PELICULAS 2/abigail.jpg" alt="AHS" loading="lazy"></a><p>ABIGAIL</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/50 sombras de grey.html"><img src="IMAGEN PELICULAS 2/50 sombras de grey.jpg" alt="AHS" loading="lazy"></a><p>50 SOMBRAS DE GREY (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/lilo and stich.html"><img src="IMAGEN PELICULAS 2/lilo.jpeg" alt="AHS" loading="lazy"></a><p>LILO AND STITCH</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/feliz dia de tu muerte.html"><img src="IMAGEN PELICULAS 2/feliz dia.jpg" alt="AHS" loading="lazy"></a><p>FELIZ DIA DE TU MUERTE (2 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/area 51.html"><img src="IMAGEN PELICULAS 2/area 51.jpg" alt="AHS" loading="lazy"></a><p>AREA 51</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/amenaza en el aire.html"><img src="IMAGEN PELICULAS 2/amenaz en el aire.jpg" alt="AHS" loading="lazy"></a><p>AMENAZA EN EL AIRE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/betterman.html"><img src="IMAGEN PELICULAS 2/betterman.jpg" alt="AHS" loading="lazy"></a><p>BETTERMAN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/animales fantasticos.html"><img src="IMAGEN PELICULAS 2/animales fantasticos.jpg" alt="AHS" loading="lazy"></a><p>ANIMALES FANTASTICOS (3 PELICULA)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/no respires.html"><img src="IMAGEN PELICULAS 2/no respires.jpg" alt="AHS" loading="lazy"></a><p>NO RESPIRES (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/hulk.html"><img src="IMAGEN PELICULAS 2/hulk.jpg" alt="AHS" loading="lazy"></a><p>HULK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/hombres de negro.html"><img src="IMAGEN PELICULAS 2/hombres de negro.jpg" alt="AHS" loading="lazy"></a><p>HOMBRES DE NEGRO (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/la trampa.html"><img src="IMAGEN PELICULAS 2/la trampa.jpg" alt="AHS" loading="lazy"></a><p>LA TRAMPA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/la ultima cena.html"><img src="IMAGEN PELICULAS 2/la ultima cena.jpg" alt="AHS" loading="lazy"></a><p>LA ULTIMA CENA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/los miserables.html"><img src="IMAGEN PELICULAS 2/los miserables.jpg" alt="AHS" loading="lazy"></a><p>LOS MISERABLES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/midsomar.html"><img src="IMAGEN PELICULAS 2/midsommar.jpg" alt="AHS" loading="lazy"></a><p>MIDSOMMAR</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/paciente 7.html"><img src="IMAGEN PELICULAS 2/paciente 7.jpg" alt="AHS" loading="lazy"></a><p>PACIENTE 7</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/apocalipsis y2k.html"><img src="IMAGEN PELICULAS 2/apocalipsis y2k.jpg" alt="AHS" loading="lazy"></a><p>APOCALIPSIS Y2K</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/send help.html"><img src="IMAGEN PELICULAS 2/send help.jpg" alt="AHS" loading="lazy"></a><p>SEND HELP</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/silent hill.html"><img src="IMAGEN PELICULAS 2/silent hill.jpg" alt="AHS" loading="lazy"></a><p>SILENT HILL (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/un buen ladron.html"><img src="IMAGEN PELICULAS 2/un buen ladron.webp" alt="AHS" loading="lazy"></a><p>UN BUEN LADRON</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/crash.html"><img src="IMAGEN PELICULAS 2/CRASH.jpg" alt="AHS" loading="lazy"></a><p>CRASH</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/un sueño posible.html"><img src="IMAGEN PELICULAS 2/UN SUENO POSIBLE.jpg" alt="AHS" loading="lazy"></a><p>UN SUEÑO POSIBLE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/poetas.html"><img src="IMAGEN PELICULAS 2/POETAS.webp" alt="AHS" loading="lazy"></a><p>LA SOCIEDAD DE LOS POETAS MUERTOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/SOLO EN CASA.html"><img src="IMAGEN PELICULAS 2/solo en casa.jpg" alt="AHS" loading="lazy"></a><p>SOLO EN CASA (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/la dama y el vagabundo.html"><img src="IMAGEN PELICULAS 2/la dama y el vagabundo.jpg" alt="AHS" loading="lazy"></a><p>LA DAMA Y EL VAGABUNDO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/scream.html"><img src="IMAGEN PELICULAS 2/scream.jpg" alt="AHS" loading="lazy"></a><p>SCREAM (7 PELICULA)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/a traves de mi ventana.html"><img src="IMAGEN PELICULAS 2/a traves de mi ventana.jpg" alt="AHS" loading="lazy"></a><p>A TRAVES DE MI VENTANA (3 PELICULA)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/ghostbusters.html"><img src="IMAGEN PELICULAS 2/ghostbusters.jpg" alt="AHS" loading="lazy"></a><p>GHOSTBUSTERS (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/proyecto.jpg" alt="AHS" loading="lazy"></a><p>PROYECTO ALMANAC</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/amityville.jpg" alt="AHS" loading="lazy"></a><p>AMITYVILLE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/CASI FAMOSOS.jpg" alt="AHS" loading="lazy"></a><p>CASI FAMOSOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/el vidente.jpg" alt="AHS" loading="lazy"></a><p>EL VIDENTE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/embestida.jpg" alt="AHS" loading="lazy"></a><p>EMBESTIDA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/honey dont.jpg" alt="AHS" loading="lazy"></a><p>HONEY DONT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/OH HI.webp" alt="AHS" loading="lazy"></a><p>OH HI</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/rambo.jpg" alt="AHS" loading="lazy"></a><p>RAMBO (5 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/school ties.webp" alt="AHS" loading="lazy"></a><p>SCHOOL TIES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/avatar the last airbender.jpg" alt="AHS" loading="lazy"></a><p>AVATAR: EL ULTIMO AIRBENDER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/step up.jpg" alt="AHS" loading="lazy"></a><p>STEP UP (6 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/EL SILENCIO DE LOS CORDEROS.jpg" alt="AHS" loading="lazy"></a><p>EL SILENCIO DE LOS COREDEROS INOCENTES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LAS CRONICAS DE SPIDERWICK.jpg" alt="AHS" loading="lazy"></a><p>LAS CRONICAS DE SPIDERWICK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LA GENERACION CAPSULA.jpg" alt="AHS" loading="lazy"></a><p>LA GENERACIÓN CÁPSULA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/NOVOCAINE.jpg" alt="AHS" loading="lazy"></a><p>NOVOCAINE SIN DOLOR</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LA ASISTENETE.jpg" alt="AHS" loading="lazy"></a><p>LA ASISTENTE DE LA MORGUE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/UNA LOCA.jpg" alt="AHS" loading="lazy"></a><p>UNA LOCA PELICULA EPICA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LA GUERRA DEL MAÑANA.jpg" alt="AHS" loading="lazy"></a><p>LA GUERRA DEL MAÑANA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LADRONAS.jpg" alt="AHS" loading="lazy"></a><p>LADRONAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/PUÑALES POR LA ESPALD.jpg" alt="AHS" loading="lazy"></a><p>ENTRE NAVAJAS Y SECRETOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/VENGANZA.jpg" alt="AHS" loading="lazy"></a><p>VENGANZA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/OUTCOME.jpg" alt="AHS" loading="lazy"></a><p>OUTCOME</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/COMPAÑERAS DE CUARTO.webp" alt="AHS" loading="lazy"></a><p>COMPAÑERAS DE CUARTO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/JUGADA MAESTRA.jpg" alt="AHS" loading="lazy"></a><p>JUGADA MAESTRA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/MARTY SUPREM,E.jpg" alt="AHS" loading="lazy"></a><p>MARTY SUPREME</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BTS EL REGRESO.jpg" alt="AHS" loading="lazy"></a><p>BTS EL REGRESO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BENJAMIN.jpg" alt="AHS" loading="lazy"></a><p>EL CURIOSO CASO DE BENJAMIN BUTTON</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/CLEOPATRA.jpg" alt="AHS" loading="lazy"></a><p>EL ULTIMO SECRETO DE CLEOPATRA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BELZEBUTH.jpg" alt="AHS" loading="lazy"></a><p>BELZEBUTH</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA AVISPA.jpg" alt="AHS" loading="lazy"></a><p>LA AVISPA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/GEORGE DE LA SELVA.jpg" alt="AHS" loading="lazy"></a><p>GEORGE DE LA SELVA (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DUPLICITY.jpg" alt="AHS" loading="lazy"></a><p>DUPLICITY</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA CRIATURA.jpg" alt="AHS" loading="lazy"></a><p>LA CRIATURA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/PRIMATE.jpg" alt="AHS" loading="lazy"></a><p>PRIMATE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/FLIPPED.jpg" alt="AHS" loading="lazy"></a><p>FPLIPPED</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DOS TIPOS PELIGROSOS.jpg" alt="AHS" loading="lazy"></a><p>DOS TIPOS PELIGROSOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/GHOSTED.jpg" alt="AHS" loading="lazy"></a><p>GHOSTED</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA EMPLEADA.jpg" alt="AHS" loading="lazy"></a><p>LA EMPLEADA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL STAND.jpg" alt="AHS" loading="lazy"></a><p>EL STAND DE LOS BESOS (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LILO LILO COCODRILO.jpg" alt="AHS" loading="lazy"></a><p>LILO LILO COCODRILO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DIOS.jpg" alt="AHS" loading="lazy"></a><p>DIOS POR UN DIA (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/STAR WARS.jpeg" alt="AHS" loading="lazy"></a><p>STRAR WARS (10 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/ANACONDA.jpg" alt="AHS" loading="lazy"></a><p>ANACONDA (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/HIG SCHOOL.jpg" alt="AHS" loading="lazy"></a><p>HIGH SCHOOL MUSICAL (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/ANTICRISTO.jpg" alt="AHS" loading="lazy"></a><p>EL DESPERTAR DEL ANTICRISTO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BARRY SEAL.jpg" alt="AHS" loading="lazy"></a><p>EL TRAFICANTE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL SEÑOR DE LA GUERRA.jpg" alt="AHS" loading="lazy"></a><p>EL SEÑOR DE LA GUERRA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/PANDILLAS.jpg" alt="AHS" loading="lazy"></a><p>PANDILLAS DE NEW YORK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA ISLA SINISTRA.jpg" alt="AHS" loading="lazy"></a><p> LA ISLA SINIESTRA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/HOLLAND.jpg" alt="AHS" loading="lazy"></a><p>HOLLAND MICHIGAN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/VIVIENDO CON MI EX.jpg" alt="AHS" loading="lazy"></a><p>VIVIENDO CON MI EX</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/THE TALE.jpg" alt="AHS" loading="lazy"></a><p>THE TALE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/PRIMICIA.jpg" alt="AHS" loading="lazy"></a><p>PRIMICIA MORTAL</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/UNA PARTE DE TI.jpg" alt="AHS" loading="lazy"></a><p>UNA PARTE DE TI</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DESDE MI CIELO.jpg" alt="AHS" loading="lazy"></a><p>DESDE MI CIELO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/ENCERRADA.jpg" alt="AHS" loading="lazy"></a><p>ENCERRADA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/MAS ALLA DE LOS RELFECTORES.jpg" alt="AHS" loading="lazy"></a><p>MAS ALLA DE LOS REFLECTORES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/SUPERNIÑOS.jpg" alt="AHS" loading="lazy"></a><p>SUPERNIÑOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL GATO.jpg" alt="AHS" loading="lazy"></a><p>EL GATO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/MUEJ BONITA.jpg" alt="AHS" loading="lazy"></a><p>MUJER BONITA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LAS VENTAJAS.jpg" alt="AHS" loading="lazy"></a><p>LAS VENTAJAS DE SER INVISIBLE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/VOTOS.jpg" alt="AHS" loading="lazy"></a><p>VOTOS DE AMOR</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/MUALN.jpg" alt="AHS" loading="lazy"></a><p>MULAN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/Road.jpg" alt="AHS" loading="lazy"></a><p>ROAD HOUSE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL GRAN SHOWMAN.jpg" alt="AHS" loading="lazy"></a><p>EL GRAN SHOWMAN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/con todos.jpg" alt="AHS" loading="lazy"></a><p>CON TODOS MENOS CONTIGO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/dreamer.jpg" alt="AHS" loading="lazy"></a><p>DREAMER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/stranger circus.jpg" alt="AHS" loading="lazy"></a><p>STRANGER CIRCUS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/el irlandes.jpg" alt="AHS" loading="lazy"></a><p>EL IRLANDES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LOS VOURDALAK.jpg" alt="AHS" loading="lazy"></a><p>LOS VOURDALAK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/pequeños guerreros.webp" alt="AHS" loading="lazy"></a><p>PEQUEÑOS GUERREROS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/pequeños invasores.jpg" alt="AHS" loading="lazy"></a><p>PEQUEÑOS INVASORES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/padigton.jpg" alt="AHS" loading="lazy"></a><p>PADDINGTON (3 PELICULA)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/la celda de los milagros.jpg" alt="AHS" loading="lazy"></a><p>LA CELDA DE LOS MILAGROS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/aunque nuestro amor se desvanesca.jpg" alt="AHS" loading="lazy"></a><p>AUNQUE NUESTRO AMOR SE DESVANEZCA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/aterrados.jpg" alt="AHS" loading="lazy"></a><p>ATERRADOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/padre soltero.jpg" alt="AHS" loading="lazy"></a><p>PADRE SOLTERO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/diario de un apsion.jpg" alt="AHS" loading="lazy"></a><p>DIARIO DE UNA PASION</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/sin piedad.jpg" alt="AHS" loading="lazy"></a><p>SIN PIEDAD</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/me has robado el corazon.jpg" alt="AHS" loading="lazy"></a><p>ME HAS ROBADO EL CORAZON</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/la astronauta.jpg" alt="AHS" loading="lazy"></a><p>LA ASTRONAUTA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/tropa de heroes.jpg" alt="AHS" loading="lazy"></a><p>TROPA DE HEROES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/un puente.jpg" alt="AHS" loading="lazy"></a><p>UN PUENTE HACIA TERABITHIA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/las locuras.jpg" alt="AHS" loading="lazy"></a><p>LAS LOCURAS DE DICK Y JANE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/dia de la inde.jpg" alt="AHS" loading="lazy"></a><p>DIA DE LA INDEPENDENCIA (2 PELICULA) </p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/tren fantasma.webp" alt="AHS" loading="lazy"></a><p>TREN FANTASMA ESTACION ZOMBIE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/el exorcitas.webp" alt="AHS" loading="lazy"></a><p>EL EXORCISTA EL COMIENZO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/el engaño.jpg" alt="AHS" loading="lazy"></a><p>EL ENGAÑO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/kick ass.jpg" alt="AHS" loading="lazy"></a><p>KICK ASS (2 PELICULAS) </p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/yo robot.jpg" alt="AHS" loading="lazy"></a><p>YO ROBOT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/rocky.jpg" alt="AHS" loading="lazy"></a><p>ROCKY (6 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/superhero.jpg" alt="AHS" loading="lazy"></a><p>SUPERHERO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/fury.jpg" alt="AHS" loading="lazy"></a><p>FURY</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/kingsman.jpg" alt="AHS" loading="lazy"></a><p>KINGSMAN (3 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/predator.jpg" alt="AHS" loading="lazy"></a><p>PREDATOR (6 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/de entre los muertos.jpg" alt="AHS" loading="lazy"></a><p>DE ENTRE LOS MUERTOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/better days.jpg" alt="AHS" loading="lazy"></a><p>BETTER DAYS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/rescantando al soldadop.jpg" alt="AHS" loading="lazy"></a><p>RESCATANDO AL SOLDADO RYAN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/juego de honor.jpg" alt="AHS" loading="lazy"></a><p>JUEGO DE HONOR</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/pequeña miss.jpg" alt="AHS" loading="lazy"></a><p>PEQUEÑA MISS SUNSHINE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/infinite.jpg" alt="AHS" loading="lazy"></a><p>INFINITE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/la hora.jpg" alt="AHS" loading="lazy"></a><p>LA HORA DE LOS VALIENTES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/la forma del agua.jpg" alt="AHS" loading="lazy"></a><p>LA FORMA DEL AGUA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/sisu.jpg" alt="AHS" loading="lazy"></a><p>SISU (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/familia en renta.jpg" alt="AHS" loading="lazy"></a><p>FAMILIA EN RENTA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/dust bunny.jpg" alt="AHS" loading="lazy"></a><p>DUST BUNNY</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/180 peli.jpg" alt="AHS" loading="lazy"></a><p>180</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/disaster movie.jpg" alt="AHS" loading="lazy"></a><p>DISASTER MOVIE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/el guardian.jpg" alt="AHS" loading="lazy"></a><p>EL GUARDIAN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/el ultimo duelo.jpg" alt="AHS" loading="lazy"></a><p>EL ULTIMO DUELO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/la caja azul.jpg" alt="AHS" loading="lazy"></a><p>LA CAJA AZUL</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/pettry.jpg" alt="AHS" loading="lazy"></a><p>LINDAS Y LETALES</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/niños de hombre.jpg" alt="AHS" loading="lazy"></a><p>NIÑOS DEL HOMBRE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/no te olvidare.jpg" alt="AHS" loading="lazy"></a><p>NO TE OLVIDARE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/noise.jpg" alt="AHS" loading="lazy"></a><p>NOISE SONIDOS DEL MAS ALLA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/pasajeros.jpg" alt="AHS" loading="lazy"></a><p>PASAJEROS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/secretos del deporte.jpg" alt="AHS" loading="lazy"></a><p>SECRETOS DEL DEPORTE EL TIROTEO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/patada.jpg" alt="AHS" loading="lazy"></a><p>SI PUDIERA TE DIERA UNA PATADA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/smith.jpg" alt="AHS" loading="lazy"></a><p>SR Y SRA SMITH</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/star treek.jpg" alt="AHS" loading="lazy"></a><p>STAR TREEK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/the dreadful.jpg" alt="AHS" loading="lazy"></a><p>THE DREADFUL</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/triangulo.jpg" alt="AHS" loading="lazy"></a><p>TRIANGULO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/larry.jpg" alt="AHS" loading="lazy"></a><p>YO LOS DECALRO MARIDO Y LARRY</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/zoey.jpg" alt="AHS" loading="lazy"></a><p>ZOEY 102 EL CASAMIENTO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/MATRIX.jpg" alt="AHS" loading="lazy"></a><p>MATRIX (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/Y DONDE ESTA EL FANTASMA.jpg" alt="AHS" loading="lazy"></a><p>Y DONDE ESTA EL FANTASMA (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/EL CISNE.jpg" alt="AHS" loading="lazy"></a><p>EL CISNE NEGRO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/UN MONSTRUO VIENE A VERME.jpg" alt="AHS" loading="lazy"></a><p>UN MONSTRUO VIENE A VERME</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/ASCENSO.jpg" alt="AHS" loading="lazy"></a><p>ASCENSO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/CODA.jpg" alt="AHS" loading="lazy"></a><p>CODA SEÑALES DEL CORAZON</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/CONTANDO.jpg" alt="AHS" loading="lazy"></a><p>CONTANDO A MIS EX</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/EN BUSCA DEL DESTINO.jpg" alt="AHS" loading="lazy"></a><p>EN BUSCA DEL DESTINO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/CHUCK.jpg" alt="AHS" loading="lazy"></a><p>LA VIDA DE CHUCK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/LONGLEGS.jpg" alt="AHS" loading="lazy"></a><p>LONGLEGS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/MAMMA MIA.jpg" alt="AHS" loading="lazy"></a><p>MAMMA MIA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/TITANIC.jpg" alt="AHS" loading="lazy"></a><p>TITANIC</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/TROYA.jpg" alt="AHS" loading="lazy"></a><p>TROYA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/DUNKERQUE.jpg" alt="AHS" loading="lazy"></a><p>DUNKERQUE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/VIGILANETS DEL FUTURO.jpg" alt="AHS" loading="lazy"></a><p>VIGILANTES DEL FUTURO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/VALERIAN.jpg" alt="AHS" loading="lazy"></a><p>VALERIAN Y LA CIUDAD DE LOS MIL PLANETAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/UN ESPACIO.jpg" alt="AHS" loading="lazy"></a><p>UN ESPACIO ENTRE NOSOTROS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MI QUERIDA SEÑORITA.jpg" alt="AHS" loading="lazy"></a><p>MI QUERIDA SEÑORITA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FOCUS.jpg" alt="AHS" loading="lazy"></a><p>FOCUS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FLOAT.jpg" alt="AHS" loading="lazy"></a><p>FLOAT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ORIGEN.jpg" alt="AHS" loading="lazy"></a><p>EL ORIGEN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL LADO OSCURO.jpg" alt="AHS" loading="lazy"></a><p>EL LADO OSCURO DEL DESEO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BEATIFUL.jpg" alt="AHS" loading="lazy"></a><p>BEAUTIFUL DISASTER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/DESCENDIENTES.webp" alt="AHS" loading="lazy"></a><p>DESCENDIENTES (4 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BODA SANGRIENTA.jpg" alt="AHS" loading="lazy"></a><p>BODA SANGRIENTA (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/AMIGOS DE LAS VACACIONES.jpg" alt="AHS" loading="lazy"></a><p>AMIGOS DE LAS VACACIONES (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/madre.jpg" alt="AHS" loading="lazy"></a><p>MADRE REINVENTADA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/NUREMBERG.jpg" alt="AHS" loading="lazy"></a><p>NUREMBERG</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MORTAL KOMBAT.jpg" alt="AHS" loading="lazy"></a><p>MORTAL KOMBAT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FORBIDDEN FRUITS.jpg" alt="AHS" loading="lazy"></a><p>FORBIDDEN FRUITS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/GREENLAND.jpg" alt="AHS" loading="lazy"></a><p>GREENLAND (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA POSESION DE LA MOMIA.jpg" alt="AHS" loading="lazy"></a><p>LA POSESION DE LA MOMIA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FACES.jpg" alt="AHS" loading="lazy"></a><p>FACES OF DEATH</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL LIMITE DEL  PLCAER.jpg" alt="AHS" loading="lazy"></a><p>EL LIMITE DEL PLACER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/TENTACION.webp" alt="AHS" loading="lazy"></a><p>DIABOLICA TENTACIÓN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/PASION.jpg" alt="AHS" loading="lazy"></a><p>PASION POR EL TRIUNFO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/THE FALLOUT.jpg" alt="AHS" loading="lazy"></a><p>THE FALLOUT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/SCARFACE.jpg" alt="AHS" loading="lazy"></a><p>SCARFACE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/PEGADO A TI.jpg" alt="AHS" loading="lazy"></a><p>PEGADO A TI</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA RAZON DE ESTAR CONTIGO.jpg" alt="AHS" loading="lazy"></a><p>LA RAZON DE ESTAR CONTIGO (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/PSICOPATA AMERICANO.jpg" alt="AHS" loading="lazy"></a><p>PSICOPATA AMERICANO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/obsesion.jpg" alt="AHS" loading="lazy"></a><p>OBSESSION</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/vivarium.jpg" alt="AHS" loading="lazy"></a><p>VIVARIUM</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/the backrooms.jpg" alt="AHS" loading="lazy"></a><p>THE BACKROOMS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/DOMINGOS.jpg" alt="AHS" loading="lazy"></a><p>53 DOMINGOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ODISEA.jpg" alt="AHS" loading="lazy"></a><p>UNA ODISEA DEL ESPCAIO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/REZA.jpg" alt="AHS" loading="lazy"></a><p>COME REZA LADRA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/DESEO.jpg" alt="AHS" loading="lazy"></a><p>DESEO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/AFINADOR.jpg" alt="AHS" loading="lazy"></a><p>EL AFINADOR</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/GRIZZLY.jpg" alt="AHS" loading="lazy"></a><p>GRIZZLY NIGHT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/HOKUM.jpg" alt="AHS" loading="lazy"></a><p>HOKUM LA MALDICION DE LA BRUJA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/OPCION.jpg" alt="AHS" loading="lazy"></a><p>NO HAY OTRA OPCIÓN</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/THUNDERBOLTS.jpg" alt="AHS" loading="lazy"></a><p>THUNDERBOLTS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LONDON.jpg" alt="AHS" loading="lazy"></a><p>YOUR FAULT LONDON</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA NOCHE DEL DEMONIO.jpg" alt="AHS" loading="lazy"></a><p>LA NOCHE DEL DEMONIO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BOULEVARD.jpg" alt="AHS" loading="lazy"></a><p>BOULEVARD</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL FINAL DE LA CALLE OAK.jpg" alt="AHS" loading="lazy"></a><p>EL FINAL DE LA CALLE OAK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MARFIL.jpg" alt="AHS" loading="lazy"></a><p>ENFRENTADOS MARFIL</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/HEREDITARY.jpg" alt="AHS" loading="lazy"></a><p>HEREDITARY</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/INSACIABLE.jpg" alt="AHS" loading="lazy"></a><p>INSACIABLE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MUNTINI.jpg" alt="AHS" loading="lazy"></a><p>MUTINY</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ULTIMA PARADA.jpg" alt="AHS" loading="lazy"></a><p>ULTIMA PARADA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/CORAZON.jpg" alt="AHS" loading="lazy"></a><p>TU CORAZÓN SE ROMPERA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/SOLO POR UNA NOCHE.jpg" alt="AHS" loading="lazy"></a><p>SOLO POR UNA NOCHE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL PLACER.jpg" alt="AHS" loading="lazy"></a><p>EL PLACER ES MIO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/UN HIJO.jpg" alt="AHS" loading="lazy"></a><p>UN HIJO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MAYDAY.jpg" alt="AHS" loading="lazy"></a><p>MAYDAY</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA HIPOTESIS DEL AMOR.jpg" alt="AHS" loading="lazy"></a><p>LA HIPOTESIS DEL AMOR</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MUERTE.jpg" alt="AHS" loading="lazy"></a><p>LA HORA DE TU MURTE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA HERMANA.jpg" alt="AHS" loading="lazy"></a><p>LA HERMANASTRA FEA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ENGENDRO.jpg" alt="AHS" loading="lazy"></a><p>ENGENDRO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/VIAJE.jpg" alt="AHS" loading="lazy"></a><p>VIAJE AL CENTRO DE LA TIERRA(2 PELICULA)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FURY.jpg" alt="AHS" loading="lazy"></a><p>THE FURIOUS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA ODISEA.jpg" alt="AHS" loading="lazy"></a><p>LA ODISEA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/RUNNER.jpg" alt="AHS" loading="lazy"></a><p>RUNNER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/NOBODY.jpg" alt="AHS" loading="lazy"></a><p>NOBODY (2 PELICULAS)</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MICHAEL.jpg" alt="AHS" loading="lazy"></a><p>MICHAEL</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BALLENA.jpg" alt="AHS" loading="lazy"></a><p>BALLENA ASESINA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LOS MEJORES.jpg" alt="AHS" loading="lazy"></a><p>LOS MEJORES AÑOS DE NUESTRA VIDA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ZONA.jpg" alt="AHS" loading="lazy"></a><p>ZONA DE REISGO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/IDIOTAS.jpg" alt="AHS" loading="lazy"></a><p>IDIOTAS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/EN EL CORA.jpg" alt="AHS" loading="lazy"></a><p>EN EL CORAZON DE LA BESTIA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/LIFEHACK.jpg" alt="AHS" loading="lazy"></a><p>LIFEHACK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/RESIDENT EVIL.jpg" alt="AHS" loading="lazy"></a><p>RESIDENT EVIL CERO</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MILITIA.jpg" alt="AHS" loading="lazy"></a><p>THE MILITIA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/ORIGENES SECRETOS.jpg" alt="AHS" loading="lazy"></a><p>ORIGENES SECRETOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MADRE SINIESTRA.jpg" alt="AHS" loading="lazy"></a><p>MADRE SINIESTRA</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/HOT SPOT.jpg" alt="AHS" loading="lazy"></a><p>HOT SPOT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MENSAJE.jpg" alt="AHS" loading="lazy"></a><p>MENSAJE DE VOZ PARA ISABELLE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/UNABOMBER.jpg" alt="AHS" loading="lazy"></a><p>UNABOMBER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/POSIBLE.jpg" alt="AHS" loading="lazy"></a><p>AMOR POSIBLE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/EL HOBI.jpg" alt="AHS" loading="lazy"></a><p>EL HOBBIT</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/QUE PASO AYER.jpg" alt="AHS" loading="lazy"></a><p>QUE PASO AYER</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MALDITOS BASTARDOS.jpg" alt="AHS" loading="lazy"></a><p>MALDITOS BASTARDOS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/TPO GUN.jpg" alt="AHS" loading="lazy"></a><p>TOP GUN MAVERICK</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/SUEÑO.jpg" alt="AHS" loading="lazy"></a><p>SUEÑOS DE LIBERTAD</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/PARASITE.jpg" alt="AHS" loading="lazy"></a><p>PARASITE</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/WEAPONS.jpg" alt="AHS" loading="lazy"></a><p>WEAPONS</p></div>
-        <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/CLAYFACE.jpg" alt="AHS" loading="lazy"></a><p>CLAYFACE</p></div>
 
+    <nav class="menu-generos">
+        <a href="#accion">Acción</a>
+        <a href="#superheroes">Superhéroes</a>
+        <a href="#ciencia-ficcion">Ciencia ficción</a>
+        <a href="#fantasia-aventura">Fantasía y aventura</a>
+        <a href="#terror">Terror</a>
+        <a href="#suspenso">Suspenso y misterio</a>
+        <a href="#crimen">Crimen y mafia</a>
+        <a href="#comedia">Comedia</a>
+        <a href="#romance">Romance</a>
+        <a href="#drama">Drama</a>
+        <a href="#guerra-historia">Guerra e historia</a>
+        <a href="#deportes">Deportes</a>
+        <a href="#animacion-familia">Animación y familia</a>
+        <a href="#musicales">Musicales</a>
+        <a href="#documentales">Documentales</a>
+    </nav>
 
+    <!-- ========== ACCIÓN ========== -->
+    <section class="genero" id="accion">
+        <h2>Acción</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/jhon wick.html"><img src="img peliculas/jhon w.webp" alt="AHS" loading="lazy"></a><p>JHON WICK SAGA (4 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas/boyka.html"><img src="img peliculas/boyka.jpg" alt="AHS" loading="lazy"></a><p>INVICTO (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/megalodon.html"><img src="img peliculas/megalodon.jpg" alt="AHS" loading="lazy"></a><p>MEGALODON (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/war machine.html"><img src="img peliculas/WAR MACHINE.jpg" alt="AHS" loading="lazy"></a><p>WAR MACHINE</p></div>
+            <div class="soporte"><a href="descripcion peliculas/san andres.html"><img src="img peliculas/falla de san.jpg" alt="AHS" loading="lazy"></a><p>LA FALLA DE SAN ANDRES</p></div>
+            <div class="soporte"><a href="descripcion peliculas/rapidos.html"><img src="img peliculas/rapidos.jpg" alt="AHS" loading="lazy"></a><p>RAPIDOS Y FURIOSOS (11 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/mad max.html"><img src="img peliculas/mad max.jpg" alt="AHS" loading="lazy"></a><p>MAD MAX (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/rampage.html"><img src="img peliculas/RAMPAGE.jpg" alt="AHS" loading="lazy"></a><p>RAMPAGE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/equipo demolición.html"><img src="IMAGEN PELICULAS 2/equipo demolicion.jpg" alt="AHS" loading="lazy"></a><p>EQUIPO DEMOLICIÓN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/alerta roja.html"><img src="IMAGEN PELICULAS 2/alerta roja.jpg" alt="AHS" loading="lazy"></a><p>ALERTA ROJA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/amenaza en el aire.html"><img src="IMAGEN PELICULAS 2/amenaz en el aire.jpg" alt="AHS" loading="lazy"></a><p>AMENAZA EN EL AIRE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/rambo.jpg" alt="AHS" loading="lazy"></a><p>RAMBO (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/NOVOCAINE.jpg" alt="AHS" loading="lazy"></a><p>NOVOCAINE SIN DOLOR</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LADRONAS.jpg" alt="AHS" loading="lazy"></a><p>LADRONAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/VENGANZA.jpg" alt="AHS" loading="lazy"></a><p>VENGANZA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/GHOSTED.jpg" alt="AHS" loading="lazy"></a><p>GHOSTED</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/Road.jpg" alt="AHS" loading="lazy"></a><p>ROAD HOUSE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/kingsman.jpg" alt="AHS" loading="lazy"></a><p>KINGSMAN (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/sisu.jpg" alt="AHS" loading="lazy"></a><p>SISU (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/el guardian.jpg" alt="AHS" loading="lazy"></a><p>EL GUARDIAN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/pettry.jpg" alt="AHS" loading="lazy"></a><p>LINDAS Y LETALES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/smith.jpg" alt="AHS" loading="lazy"></a><p>SR Y SRA SMITH</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MORTAL KOMBAT.jpg" alt="AHS" loading="lazy"></a><p>MORTAL KOMBAT</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/GREENLAND.jpg" alt="AHS" loading="lazy"></a><p>GREENLAND (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MUNTINI.jpg" alt="AHS" loading="lazy"></a><p>MUTINY</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MAYDAY.jpg" alt="AHS" loading="lazy"></a><p>MAYDAY</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FURY.jpg" alt="AHS" loading="lazy"></a><p>THE FURIOUS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/RUNNER.jpg" alt="AHS" loading="lazy"></a><p>RUNNER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/NOBODY.jpg" alt="AHS" loading="lazy"></a><p>NOBODY (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ZONA.jpg" alt="AHS" loading="lazy"></a><p>ZONA DE REISGO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/EN EL CORA.jpg" alt="AHS" loading="lazy"></a><p>EN EL CORAZON DE LA BESTIA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/TPO GUN.jpg" alt="AHS" loading="lazy"></a><p>TOP GUN MAVERICK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/UNA BATALLA TRAS OTRA.jpg" alt="AHS" loading="lazy"></a><p>UNA BATALLA TRAS OTRA </p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/TWISTERS.jpg" alt="AHS" loading="lazy"></a><p>TWISTERS</p></div>
+        </div>
+    </section>
 
-        
-        
+    <!-- ========== SUPERHÉROES ========== -->
+    <section class="genero" id="superheroes">
+        <h2>Superhéroes</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/venom.html"><img src="img peliculas/VENOM.jpg" alt="AHS" loading="lazy"></a><p>VENOM (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/spiderman.html"><img src="img peliculas/The_Amazing_Spider_Man_Poster.webp" alt="AHS" loading="lazy"></a><p>SPIDERMAN (8 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/suicide squad.html"><img src="img peliculas/suicide.jpg" alt="AHS" loading="lazy"></a><p>SUICIDE SQUAD (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/aquaman.html"><img src="img peliculas/aquaman-poster.jpg" alt="AHS" loading="lazy"></a><p>AQUAMAN (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/avengers.html"><img src="img peliculas/avengers.jpg" alt="AHS" loading="lazy"></a><p>AVENGERS (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/deadpool.html"><img src="IMAGEN PELICULAS 2/deadpool.jpg" alt="AHS" loading="lazy"></a><p>DEADPOOL (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/hulk.html"><img src="IMAGEN PELICULAS 2/hulk.jpg" alt="AHS" loading="lazy"></a><p>HULK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/kick ass.jpg" alt="AHS" loading="lazy"></a><p>KICK ASS (2 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/THUNDERBOLTS.jpg" alt="AHS" loading="lazy"></a><p>THUNDERBOLTS</p></div>
+        </div>
+    </section>
 
+    <!-- ========== CIENCIA FICCIÓN ========== -->
+    <section class="genero" id="ciencia-ficcion">
+        <h2>Ciencia ficción</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/terminator.html"><img src="img peliculas/terminator.jpg" alt="AHS" loading="lazy"></a><p>TERMINATOR SAGA (6 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas/transformers.html"><img src="img peliculas/Transformers-poster.webp" alt="AHS" loading="lazy"></a><p>TRANSFORMERS (7 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/maze runner.html"><img src="img peliculas/maze runner.jpg" alt="AHS" loading="lazy"></a><p>MAZE RUNNER (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/godzilla.html"><img src="img peliculas/godzilla.jpg" alt="AHS" loading="lazy"></a><p>GODZILLA (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/avatar.html"><img src="img peliculas/Avatar.webp" alt="AHS" loading="lazy"></a><p>AVATAR (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/titanes del pacifico.html"><img src="img peliculas/titanes-del-pacifico.webp" alt="AHS" loading="lazy"></a><p>TITANES DEL PACIFICO (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/los feos.html"><img src="img peliculas/Los_feos_-_Poster.webp" alt="AHS" loading="lazy"></a><p>LOS FEOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas/jurasic world.html"><img src="img peliculas/jurasic.jpg" alt="AHS" loading="lazy"></a><p>JURASIC WORLD (7 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/2067.html"><img src="img peliculas/2067.jpg" alt="AHS" loading="lazy"></a><p>2067</p></div>
+            <div class="soporte"><a href="descripcion peliculas/chappie.html"><img src="img peliculas/chappie.jpg" alt="AHS" loading="lazy"></a><p>CHAPPIE</p></div>
+            <div class="soporte"><a href="descripcion peliculas/distrito 9.html"><img src="img peliculas/Distrito_9-466894057-large.jpg" alt="AHS" loading="lazy"></a><p>DISTRITO 9</p></div>
+            <div class="soporte"><a href="descripcion peliculas/estado electrico.html"><img src="img peliculas/estado electrico.jpg" alt="AHS" loading="lazy"></a><p>ESTADO ELECTRICO</p></div>
+            <div class="soporte"><a href="descripcion peliculas/moonfall.html"><img src="img peliculas/moonfall.jpg" alt="AHS" loading="lazy"></a><p>MOONFALL</p></div>
+            <div class="soporte"><a href="descripcion peliculas/gigantes de acero.html"><img src="img peliculas/gigantes de acero.jpg" alt="AHS" loading="lazy"></a><p>GIGANTES DE ACERO</p></div>
+            <div class="soporte"><a href="descripcion peliculas/interestelar.html"><img src="img peliculas/interestelar.jpg" alt="AHS" loading="lazy"></a><p>INTERESTELAR</p></div>
+            <div class="soporte"><a href="descripcion peliculas/dune.html"><img src="img peliculas/dune.jpg" alt="AHS" loading="lazy"></a><p>DUNE (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/soy leyenda .html"><img src="IMAGEN PELICULAS 2/soy leyenda.jpg" alt="AHS" loading="lazy"></a><p>SOY LEYENDA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/rebel moon.html"><img src="IMAGEN PELICULAS 2/rebel moon.jpg" alt="AHS" loading="lazy"></a><p>REBEL MOON (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/alita.html"><img src="IMAGEN PELICULAS 2/alita battle angel.jpg" alt="AHS" loading="lazy"></a><p>ALITA BATTLE ANGEL</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/subservience.html"><img src="IMAGEN PELICULAS 2/subservience.jpg" alt="AHS" loading="lazy"></a><p>SUBSERVIENCE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/splice.html"><img src="IMAGEN PELICULAS 2/splice.jpg" alt="AHS" loading="lazy"></a><p>SPLICE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/los juegos del hambre.html"><img src="IMAGEN PELICULAS 2/los juegos del hambre.jpg" alt="AHS" loading="lazy"></a><p>LOS JUEGOS DEL HAMBRE (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/hombres de negro.html"><img src="IMAGEN PELICULAS 2/hombres de negro.jpg" alt="AHS" loading="lazy"></a><p>HOMBRES DE NEGRO (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/proyecto.jpg" alt="AHS" loading="lazy"></a><p>PROYECTO ALMANAC</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/el vidente.jpg" alt="AHS" loading="lazy"></a><p>EL VIDENTE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LA GENERACION CAPSULA.jpg" alt="AHS" loading="lazy"></a><p>LA GENERACIÓN CÁPSULA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LA GUERRA DEL MAÑANA.jpg" alt="AHS" loading="lazy"></a><p>LA GUERRA DEL MAÑANA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/STAR WARS.jpeg" alt="AHS" loading="lazy"></a><p>STRAR WARS (10 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/sin piedad.jpg" alt="AHS" loading="lazy"></a><p>SIN PIEDAD</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/la astronauta.jpg" alt="AHS" loading="lazy"></a><p>LA ASTRONAUTA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/dia de la inde.jpg" alt="AHS" loading="lazy"></a><p>DIA DE LA INDEPENDENCIA (2 PELICULA) </p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/yo robot.jpg" alt="AHS" loading="lazy"></a><p>YO ROBOT</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/predator.jpg" alt="AHS" loading="lazy"></a><p>PREDATOR (6 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/infinite.jpg" alt="AHS" loading="lazy"></a><p>INFINITE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/niños de hombre.jpg" alt="AHS" loading="lazy"></a><p>NIÑOS DEL HOMBRE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/pasajeros.jpg" alt="AHS" loading="lazy"></a><p>PASAJEROS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/star treek.jpg" alt="AHS" loading="lazy"></a><p>STAR TREEK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/MATRIX.jpg" alt="AHS" loading="lazy"></a><p>MATRIX (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/VIGILANETS DEL FUTURO.jpg" alt="AHS" loading="lazy"></a><p>VIGILANTES DEL FUTURO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/VALERIAN.jpg" alt="AHS" loading="lazy"></a><p>VALERIAN Y LA CIUDAD DE LOS MIL PLANETAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ORIGEN.jpg" alt="AHS" loading="lazy"></a><p>EL ORIGEN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/vivarium.jpg" alt="AHS" loading="lazy"></a><p>VIVARIUM</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ODISEA.jpg" alt="AHS" loading="lazy"></a><p>UNA ODISEA DEL ESPCAIO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL FINAL DE LA CALLE OAK.jpg" alt="AHS" loading="lazy"></a><p>EL FINAL DE LA CALLE OAK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/HOT SPOT.jpg" alt="AHS" loading="lazy"></a><p>HOT SPOT</p></div>
+        </div>
+    </section>
 
+    <!-- ========== FANTASÍA Y AVENTURA ========== -->
+    <section class="genero" id="fantasia-aventura">
+        <h2>Fantasía y aventura</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/harry potter.html"><img src="img peliculas/harry_potter_and_the_deathly_hallows_part_ii-477385286-large.jpg" alt="AHS" loading="lazy"></a><p> HARRY POTTER SAGA (8 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas/piratas del caribe.html"><img src="img peliculas/piratas.webp" alt="AHS" loading="lazy"></a><p>PIRATAS DEL CARIBE SAGA (5 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas/love and monsters.html"><img src="img peliculas/amor y monstruos.jpg" alt="AHS" loading="lazy"></a><p>AMOR Y MONSTRUOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas/damsel.html"><img src="img peliculas/Damsel-Movie-Poster-2023-Princess-Adventure.webp" alt="AHS" loading="lazy"></a><p>DAMSEL</p></div>
+            <div class="soporte"><a href="descripcion peliculas/troll.html"><img src="img peliculas/troll.jpg" alt="AHS" loading="lazy"></a><p>TROLL (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/jumanji.html"><img src="img peliculas/jumanji.jpg" alt="AHS" loading="lazy"></a><p>JUMANJI (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/miss peregrine.html"><img src="img peliculas/peregrine.jpg" alt="AHS" loading="lazy"></a><p>MISS PEREGRINE Y LOS NIÑOS PECULIARES</p></div>
+            <div class="soporte"><a href="descripcion peliculas/manotijeras.html"><img src="img peliculas/manotijeras.jpg" alt="AHS" loading="lazy"></a><p>MANOTIJERAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas/la momia.html"><img src="img peliculas/la momia.jpg" alt="AHS" loading="lazy"></a><p>LA MOMIA (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/las cronicas de narnia.html"><img src="IMAGEN PELICULAS 2/las cronicas.jpg" alt="AHS" loading="lazy"></a><p>LAS CRONICAS DE NARNIA  (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/malefica.html"><img src="IMAGEN PELICULAS 2/malefica.jpg" alt="AHS" loading="lazy"></a><p>MALEFICA (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/hansel y gretel.html"><img src="IMAGEN PELICULAS 2/hansel y grtel.jpg" alt="AHS" loading="lazy"></a><p>HANSEL Y GRETEL CAZADORES DE BRUJAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/alicia en el pais de las maravillas.html"><img src="IMAGEN PELICULAS 2/alicia.jpg" alt="AHS" loading="lazy"></a><p>ALICIA EN EL PAIS DE LAS MARAVILLAS (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/enola holmes.html"><img src="IMAGEN PELICULAS 2/enola.jpg" alt="AHS" loading="lazy"></a><p>ENOLA HOLMES (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/percy jackson.html"><img src="IMAGEN PELICULAS 2/percy jackson.jpg" alt="AHS" loading="lazy"></a><p>PERCY JACKSON (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/dioses de egipto.html"><img src="IMAGEN PELICULAS 2/dioses de egipto.jpg" alt="AHS" loading="lazy"></a><p>DIOSES DE EGIPTO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/animales fantasticos.html"><img src="IMAGEN PELICULAS 2/animales fantasticos.jpg" alt="AHS" loading="lazy"></a><p>ANIMALES FANTASTICOS (3 PELICULA)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/avatar the last airbender.jpg" alt="AHS" loading="lazy"></a><p>AVATAR: EL ULTIMO AIRBENDER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LAS CRONICAS DE SPIDERWICK.jpg" alt="AHS" loading="lazy"></a><p>LAS CRONICAS DE SPIDERWICK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/un puente.jpg" alt="AHS" loading="lazy"></a><p>UN PUENTE HACIA TERABITHIA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/la forma del agua.jpg" alt="AHS" loading="lazy"></a><p>LA FORMA DEL AGUA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/dust bunny.jpg" alt="AHS" loading="lazy"></a><p>DUST BUNNY</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/VIAJE.jpg" alt="AHS" loading="lazy"></a><p>VIAJE AL CENTRO DE LA TIERRA(2 PELICULA)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA ODISEA.jpg" alt="AHS" loading="lazy"></a><p>LA ODISEA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/EL HOBI.jpg" alt="AHS" loading="lazy"></a><p>EL HOBBIT</p></div>
+        </div>
+    </section>
 
-        
+    <!-- ========== TERROR ========== -->
+    <section class="genero" id="terror">
+        <h2>Terror</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/destino final.html"><img src="img peliculas/destino dinal.jpg" alt="AHS" loading="lazy"></a><p>DESTINO FINAL SAGA (6 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/terrifier.html"><img src="img peliculas/terrifier.jpg" alt="AHS" loading="lazy"></a><p>TERRIFIER (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/el conjuro.html"><img src="img peliculas/el conjuro.jpg" alt="AHS" loading="lazy"></a><p>EL CONJURO (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/estacion zombie.html"><img src="img peliculas/estacion zombi.jpg" alt="AHS" loading="lazy"></a><p>ESTACIÓN ZOMBIE (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/smile.html"><img src="img peliculas/SMILE.jpg" alt="AHS" loading="lazy"></a><p>SMILE (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/it.html"><img src="img peliculas/it.jpg" alt="AHS" loading="lazy"></a><p>IT</p></div>
+            <div class="soporte"><a href="descripcion peliculas/frankestein.html"><img src="img peliculas/FRANK.jpg" alt="AHS" loading="lazy"></a><p>FRANKESTEIN</p></div>
+            <div class="soporte"><a href="descripcion peliculas/five nig.html"><img src="img peliculas/FIVE.webp" alt="AHS" loading="lazy"></a><p>FIVE NIGHTS AT FREDDY (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/until dawn.html"><img src="img peliculas/UNTIL DAWN.jpg" alt="AHS" loading="lazy"></a><p>UNTIL DAWN</p></div>
+            <div class="soporte"><a href="descripcion peliculas/ziam.html"><img src="img peliculas/ZIAM.jpg" alt="AHS" loading="lazy"></a><p>ZIAM</p></div>
+            <div class="soporte"><a href="descripcion peliculas/la monja.html"><img src="img peliculas/la monja.jpg" alt="AHS" loading="lazy"></a><p>LA MONJA (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/saw.html"><img src="img peliculas/saw.jpg" alt="AHS" loading="lazy"></a><p>SAW (10 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/resident evil.html"><img src="img peliculas/resident evil.jpg" alt="AHS" loading="lazy"></a><p>RESIDENT EVIL (7 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/chucky.html"><img src="img peliculas/chucky.webp" alt="AHS" loading="lazy"></a><p>CHUCKY (7 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/jeeper.html"><img src="img peliculas/jepper.png" alt="AHS" loading="lazy"></a><p>JEEPERS CREEPERS (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/krampus.html"><img src="img peliculas/krampus.jpg" alt="AHS" loading="lazy"></a><p>KRAMPUS</p></div>
+            <div class="soporte"><a href="descripcion peliculas/se lo que hicieron el verano pasado.html"><img src="img peliculas/se lo que hicieron.jpg" alt="AHS" loading="lazy"></a><p>SE LO QUE HICIERON EL VERANO PASADO</p></div>
+            <div class="soporte"><a href="descripcion peliculas/verdad o reto.html"><img src="img peliculas/verdad o reto.jpg" alt="AHS" loading="lazy"></a><p>VERDAD O RETO</p></div>
+            <div class="soporte"><a href="descripcion peliculas/el ultimo exorcismo.html"><img src="img peliculas/el ultimo exorcismo.jpg" alt="AHS" loading="lazy"></a><p>EL ULTIMO EXORCISMO (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/la masacre de texas.html"><img src="img peliculas/la masacre de texas.jpg" alt="AHS" loading="lazy"></a><p>LA MASACRE DE TEXAS (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/la llorona.html"><img src="img peliculas/LA LLORONA.jpg" alt="AHS" loading="lazy"></a><p>LA LLORONA</p></div>
+            <div class="soporte"><a href="descripcion peliculas/megan.html"><img src="img peliculas/MEGAN.jpg" alt="AHS" loading="lazy"></a><p>MEGAN (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/camino equivocado.html"><img src="IMAGEN PELICULAS 2/camino equivocado.jpg" alt="AHS" loading="lazy"></a><p>CAMINO EQUIVOCADO (7 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/el aro.html"><img src="IMAGEN PELICULAS 2/el aro.jpg" alt="AHS" loading="lazy"></a><p>EL ARO (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/toghether.html"><img src="IMAGEN PELICULAS 2/together.jpg" alt="AHS" loading="lazy"></a><p>TOGETHER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/winnie poo.html"><img src="IMAGEN PELICULAS 2/winnie pooh.jpg" alt="AHS" loading="lazy"></a><p>WINNIE POOH MIEL Y SANGRE (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/guerra mundial z.html"><img src="IMAGEN PELICULAS 2/guerra mundial z.jpg" alt="AHS" loading="lazy"></a><p>GUERRA MUNDIAL Z</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/la sustancia.html"><img src="IMAGEN PELICULAS 2/la sustancia.jpg" alt="AHS" loading="lazy"></a><p>LA SUSTANCIA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/the talk of devorah.html"><img src="IMAGEN PELICULAS 2/the talking.jpg" alt="AHS" loading="lazy"></a><p>THE TAKING OF DEBORAH LOGAN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/abigail.html"><img src="IMAGEN PELICULAS 2/abigail.jpg" alt="AHS" loading="lazy"></a><p>ABIGAIL</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/feliz dia de tu muerte.html"><img src="IMAGEN PELICULAS 2/feliz dia.jpg" alt="AHS" loading="lazy"></a><p>FELIZ DIA DE TU MUERTE (2 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/area 51.html"><img src="IMAGEN PELICULAS 2/area 51.jpg" alt="AHS" loading="lazy"></a><p>AREA 51</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/no respires.html"><img src="IMAGEN PELICULAS 2/no respires.jpg" alt="AHS" loading="lazy"></a><p>NO RESPIRES (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/midsomar.html"><img src="IMAGEN PELICULAS 2/midsommar.jpg" alt="AHS" loading="lazy"></a><p>MIDSOMMAR</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/paciente 7.html"><img src="IMAGEN PELICULAS 2/paciente 7.jpg" alt="AHS" loading="lazy"></a><p>PACIENTE 7</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/send help.html"><img src="IMAGEN PELICULAS 2/send help.jpg" alt="AHS" loading="lazy"></a><p>SEND HELP</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/silent hill.html"><img src="IMAGEN PELICULAS 2/silent hill.jpg" alt="AHS" loading="lazy"></a><p>SILENT HILL (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/scream.html"><img src="IMAGEN PELICULAS 2/scream.jpg" alt="AHS" loading="lazy"></a><p>SCREAM (7 PELICULA)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/amityville.jpg" alt="AHS" loading="lazy"></a><p>AMITYVILLE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/embestida.jpg" alt="AHS" loading="lazy"></a><p>EMBESTIDA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/LA ASISTENETE.jpg" alt="AHS" loading="lazy"></a><p>LA ASISTENTE DE LA MORGUE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BELZEBUTH.jpg" alt="AHS" loading="lazy"></a><p>BELZEBUTH</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA CRIATURA.jpg" alt="AHS" loading="lazy"></a><p>LA CRIATURA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/PRIMATE.jpg" alt="AHS" loading="lazy"></a><p>PRIMATE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/ANACONDA.jpg" alt="AHS" loading="lazy"></a><p>ANACONDA (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/ANTICRISTO.jpg" alt="AHS" loading="lazy"></a><p>EL DESPERTAR DEL ANTICRISTO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/stranger circus.jpg" alt="AHS" loading="lazy"></a><p>STRANGER CIRCUS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LOS VOURDALAK.jpg" alt="AHS" loading="lazy"></a><p>LOS VOURDALAK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/aterrados.jpg" alt="AHS" loading="lazy"></a><p>ATERRADOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/tren fantasma.webp" alt="AHS" loading="lazy"></a><p>TREN FANTASMA ESTACION ZOMBIE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/el exorcitas.webp" alt="AHS" loading="lazy"></a><p>EL EXORCISTA EL COMIENZO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/de entre los muertos.jpg" alt="AHS" loading="lazy"></a><p>DE ENTRE LOS MUERTOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/noise.jpg" alt="AHS" loading="lazy"></a><p>NOISE SONIDOS DEL MAS ALLA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/the dreadful.jpg" alt="AHS" loading="lazy"></a><p>THE DREADFUL</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/LONGLEGS.jpg" alt="AHS" loading="lazy"></a><p>LONGLEGS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BODA SANGRIENTA.jpg" alt="AHS" loading="lazy"></a><p>BODA SANGRIENTA (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FORBIDDEN FRUITS.jpg" alt="AHS" loading="lazy"></a><p>FORBIDDEN FRUITS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA POSESION DE LA MOMIA.jpg" alt="AHS" loading="lazy"></a><p>LA POSESION DE LA MOMIA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FACES.jpg" alt="AHS" loading="lazy"></a><p>FACES OF DEATH</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/TENTACION.webp" alt="AHS" loading="lazy"></a><p>DIABOLICA TENTACIÓN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/obsesion.jpg" alt="AHS" loading="lazy"></a><p>OBSESSION</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/the backrooms.jpg" alt="AHS" loading="lazy"></a><p>THE BACKROOMS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/GRIZZLY.jpg" alt="AHS" loading="lazy"></a><p>GRIZZLY NIGHT</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/HOKUM.jpg" alt="AHS" loading="lazy"></a><p>HOKUM LA MALDICION DE LA BRUJA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA NOCHE DEL DEMONIO.jpg" alt="AHS" loading="lazy"></a><p>LA NOCHE DEL DEMONIO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/HEREDITARY.jpg" alt="AHS" loading="lazy"></a><p>HEREDITARY</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/INSACIABLE.jpg" alt="AHS" loading="lazy"></a><p>INSACIABLE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MUERTE.jpg" alt="AHS" loading="lazy"></a><p>LA HORA DE TU MURTE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA HERMANA.jpg" alt="AHS" loading="lazy"></a><p>LA HERMANASTRA FEA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ENGENDRO.jpg" alt="AHS" loading="lazy"></a><p>ENGENDRO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BALLENA.jpg" alt="AHS" loading="lazy"></a><p>BALLENA ASESINA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/RESIDENT EVIL.jpg" alt="AHS" loading="lazy"></a><p>RESIDENT EVIL CERO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MADRE SINIESTRA.jpg" alt="AHS" loading="lazy"></a><p>MADRE SINIESTRA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/WEAPONS.jpg" alt="AHS" loading="lazy"></a><p>WEAPONS</p></div>
+        </div>
+    </section>
 
+    <!-- ========== SUSPENSO Y MISTERIO ========== -->
+    <section class="genero" id="suspenso">
+        <h2>Suspenso y misterio</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/el hoyo.html"><img src="img peliculas/El_hoyo-454438870-large.jpg" alt="AHS" loading="lazy"></a><p>EL HOYO (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/nowhere.html"><img src="img peliculas/nowhere.jpg" alt="AHS" loading="lazy"></a><p>NOWHERE</p></div>
+            <div class="soporte"><a href="descripcion peliculas/los ilusionistas.html"><img src="img peliculas/los ilusionistas.jpg" alt="AHS" loading="lazy"></a><p>LOS ILUSIONISTAS (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/fall.html"><img src="img peliculas/VERTIGO.jpg" alt="AHS" loading="lazy"></a><p>FALL</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/escape room.html"><img src="IMAGEN PELICULAS 2/escape room.jpg" alt="AHS" loading="lazy"></a><p>ESCAPE ROOM (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/la trampa.html"><img src="IMAGEN PELICULAS 2/la trampa.jpg" alt="AHS" loading="lazy"></a><p>LA TRAMPA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/EL SILENCIO DE LOS CORDEROS.jpg" alt="AHS" loading="lazy"></a><p>EL SILENCIO DE LOS COREDEROS INOCENTES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/PUÑALES POR LA ESPALD.jpg" alt="AHS" loading="lazy"></a><p>ENTRE NAVAJAS Y SECRETOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA AVISPA.jpg" alt="AHS" loading="lazy"></a><p>LA AVISPA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DUPLICITY.jpg" alt="AHS" loading="lazy"></a><p>DUPLICITY</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA EMPLEADA.jpg" alt="AHS" loading="lazy"></a><p>LA EMPLEADA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LA ISLA SINISTRA.jpg" alt="AHS" loading="lazy"></a><p> LA ISLA SINIESTRA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/HOLLAND.jpg" alt="AHS" loading="lazy"></a><p>HOLLAND MICHIGAN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/PRIMICIA.jpg" alt="AHS" loading="lazy"></a><p>PRIMICIA MORTAL</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/ENCERRADA.jpg" alt="AHS" loading="lazy"></a><p>ENCERRADA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/el engaño.jpg" alt="AHS" loading="lazy"></a><p>EL ENGAÑO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/180 peli.jpg" alt="AHS" loading="lazy"></a><p>180</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/la caja azul.jpg" alt="AHS" loading="lazy"></a><p>LA CAJA AZUL</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/triangulo.jpg" alt="AHS" loading="lazy"></a><p>TRIANGULO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/EL CISNE.jpg" alt="AHS" loading="lazy"></a><p>EL CISNE NEGRO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL LADO OSCURO.jpg" alt="AHS" loading="lazy"></a><p>EL LADO OSCURO DEL DESEO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/PSICOPATA AMERICANO.jpg" alt="AHS" loading="lazy"></a><p>PSICOPATA AMERICANO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/DESEO.jpg" alt="AHS" loading="lazy"></a><p>DESEO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/OPCION.jpg" alt="AHS" loading="lazy"></a><p>NO HAY OTRA OPCIÓN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/ULTIMA PARADA.jpg" alt="AHS" loading="lazy"></a><p>ULTIMA PARADA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/LIFEHACK.jpg" alt="AHS" loading="lazy"></a><p>LIFEHACK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/ORIGENES SECRETOS.jpg" alt="AHS" loading="lazy"></a><p>ORIGENES SECRETOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/UNABOMBER.jpg" alt="AHS" loading="lazy"></a><p>UNABOMBER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/PARASITE.jpg" alt="AHS" loading="lazy"></a><p>PARASITE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/LA LARGA MARCHA.jpg" alt="AHS" loading="lazy"></a><p>LA LARGA MARCHA</p></div>
+        </div>
+    </section>
 
+    <!-- ========== CRIMEN Y MAFIA ========== -->
+    <section class="genero" id="crimen">
+        <h2>Crimen y mafia</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/wall street.html"><img src="img peliculas/lobo wall.jpg" alt="AHS" loading="lazy"></a><p>LOBO DE WALL STREET</p></div>
+            <div class="soporte"><a href="descripcion peliculas/peaky blinders.html"><img src="img peliculas/peaky.jpg" alt="AHS" loading="lazy"></a><p>PEAKY BLINDERS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/un buen ladron.html"><img src="IMAGEN PELICULAS 2/un buen ladron.webp" alt="AHS" loading="lazy"></a><p>UN BUEN LADRON</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BARRY SEAL.jpg" alt="AHS" loading="lazy"></a><p>EL TRAFICANTE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL SEÑOR DE LA GUERRA.jpg" alt="AHS" loading="lazy"></a><p>EL SEÑOR DE LA GUERRA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/PANDILLAS.jpg" alt="AHS" loading="lazy"></a><p>PANDILLAS DE NEW YORK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/el irlandes.jpg" alt="AHS" loading="lazy"></a><p>EL IRLANDES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FOCUS.jpg" alt="AHS" loading="lazy"></a><p>FOCUS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/SCARFACE.jpg" alt="AHS" loading="lazy"></a><p>SCARFACE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/AFINADOR.jpg" alt="AHS" loading="lazy"></a><p>EL AFINADOR</p></div>
+        </div>
+    </section>
 
-        
-        
-        
-        
-    
-        
-        
+    <!-- ========== COMEDIA ========== -->
+    <section class="genero" id="comedia">
+        <h2>Comedia</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/scary movie.html"><img src="img peliculas/scary.webp" alt="AHS" loading="lazy"></a><p>SCARY MOVIE (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/no miren arriba.html"><img src="img peliculas/no mires.jpg" alt="AHS" loading="lazy"></a><p>NO MIREN ARRIBA</p></div>
+            <div class="soporte"><a href="descripcion peliculas/american pie.html"><img src="img peliculas/AmericanPie.webp" alt="AHS" loading="lazy"></a><p>AMERICAN PIE (9 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/son como niños.html"><img src="img peliculas/SON COMO NINOS.jpg" alt="AHS" loading="lazy"></a><p>SON COMO NIÑOS (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/paul.html"><img src="img peliculas/Paul-801784289-mmed.jpg" alt="AHS" loading="lazy"></a><p>PAUL</p></div>
+            <div class="soporte"><a href="descripcion peliculas/a prueba de hombres.html"><img src="img peliculas/BigStan.webp" alt="AHS" loading="lazy"></a><p>A PRUEBA DE HOMBRES</p></div>
+            <div class="soporte"><a href="descripcion peliculas/golpe bajo.html"><img src="img peliculas/golpe bajo.jpg" alt="AHS" loading="lazy"></a><p>GOLPE BAJO</p></div>
+            <div class="soporte"><a href="descripcion peliculas/ted.html"><img src="img peliculas/ted.jpg" alt="AHS" loading="lazy"></a><p>TED (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/zombieland.html"><img src="img peliculas/zombieland.jpg" alt="AHS" loading="lazy"></a><p>ZOMBIELAND (2 PELICULA)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/gigolo por accidente.html"><img src="img peliculas/gigolo.jpg" alt="AHS" loading="lazy"></a><p>GIGOLO POR ACCIDENTE</p></div>
+            <div class="soporte"><a href="descripcion peliculas/animal.html"><img src="img peliculas/animal.jpg" alt="AHS" loading="lazy"></a><p>ANIMAL</p></div>
+            <div class="soporte"><a href="descripcion peliculas/el diablo viste a la moda.html"><img src="img peliculas/el diablo viste a la moda.jpg" alt="AHS" loading="lazy"></a><p>EL DIABLO VISTE A LA MODA (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/la fiesta de salchichas.html"><img src="img peliculas/LA FIESTA DE LAS SALCHICHAS.jpg" alt="AHS" loading="lazy"></a><p>LA FIESTA DE LAS SALCHICHAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/pixeles.html"><img src="IMAGEN PELICULAS 2/pixeles.jpg" alt="AHS" loading="lazy"></a><p>PIXELES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/beetlejuice.html"><img src="IMAGEN PELICULAS 2/beetlejuice.jpg" alt="AHS" loading="lazy"></a><p>BEETLEJUICE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/las vacaciones de mr been.html"><img src="IMAGEN PELICULAS 2/las vacaciones.jpg" alt="AHS" loading="lazy"></a><p>LAS VACACIONES DE MR BEEN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/el gran hotel budapest.html"><img src="IMAGEN PELICULAS 2/gran hotel.jpg" alt="AHS" loading="lazy"></a><p>EL GRAN HOTEL BUDAPEST</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/donde estan las rubias.html"><img src="IMAGEN PELICULAS 2/donde estan las rubias.jpg" alt="AHS" loading="lazy"></a><p>DONDE ESTAN LAS RUBIAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/apocalipsis y2k.html"><img src="IMAGEN PELICULAS 2/apocalipsis y2k.jpg" alt="AHS" loading="lazy"></a><p>APOCALIPSIS Y2K</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/SOLO EN CASA.html"><img src="IMAGEN PELICULAS 2/solo en casa.jpg" alt="AHS" loading="lazy"></a><p>SOLO EN CASA (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/ghostbusters.html"><img src="IMAGEN PELICULAS 2/ghostbusters.jpg" alt="AHS" loading="lazy"></a><p>GHOSTBUSTERS (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/honey dont.jpg" alt="AHS" loading="lazy"></a><p>HONEY DONT</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/OH HI.webp" alt="AHS" loading="lazy"></a><p>OH HI</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/UNA LOCA.jpg" alt="AHS" loading="lazy"></a><p>UNA LOCA PELICULA EPICA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/OUTCOME.jpg" alt="AHS" loading="lazy"></a><p>OUTCOME</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/COMPAÑERAS DE CUARTO.webp" alt="AHS" loading="lazy"></a><p>COMPAÑERAS DE CUARTO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/JUGADA MAESTRA.jpg" alt="AHS" loading="lazy"></a><p>JUGADA MAESTRA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/GEORGE DE LA SELVA.jpg" alt="AHS" loading="lazy"></a><p>GEORGE DE LA SELVA (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DOS TIPOS PELIGROSOS.jpg" alt="AHS" loading="lazy"></a><p>DOS TIPOS PELIGROSOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DIOS.jpg" alt="AHS" loading="lazy"></a><p>DIOS POR UN DIA (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/VIVIENDO CON MI EX.jpg" alt="AHS" loading="lazy"></a><p>VIVIENDO CON MI EX</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/padre soltero.jpg" alt="AHS" loading="lazy"></a><p>PADRE SOLTERO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/las locuras.jpg" alt="AHS" loading="lazy"></a><p>LAS LOCURAS DE DICK Y JANE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/superhero.jpg" alt="AHS" loading="lazy"></a><p>SUPERHERO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/pequeña miss.jpg" alt="AHS" loading="lazy"></a><p>PEQUEÑA MISS SUNSHINE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/la hora.jpg" alt="AHS" loading="lazy"></a><p>LA HORA DE LOS VALIENTES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/disaster movie.jpg" alt="AHS" loading="lazy"></a><p>DISASTER MOVIE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/larry.jpg" alt="AHS" loading="lazy"></a><p>YO LOS DECALRO MARIDO Y LARRY</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/zoey.jpg" alt="AHS" loading="lazy"></a><p>ZOEY 102 EL CASAMIENTO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/Y DONDE ESTA EL FANTASMA.jpg" alt="AHS" loading="lazy"></a><p>Y DONDE ESTA EL FANTASMA (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/CONTANDO.jpg" alt="AHS" loading="lazy"></a><p>CONTANDO A MIS EX</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/AMIGOS DE LAS VACACIONES.jpg" alt="AHS" loading="lazy"></a><p>AMIGOS DE LAS VACACIONES (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/madre.jpg" alt="AHS" loading="lazy"></a><p>MADRE REINVENTADA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/PEGADO A TI.jpg" alt="AHS" loading="lazy"></a><p>PEGADO A TI</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/DOMINGOS.jpg" alt="AHS" loading="lazy"></a><p>53 DOMINGOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/REZA.jpg" alt="AHS" loading="lazy"></a><p>COME REZA LADRA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/IDIOTAS.jpg" alt="AHS" loading="lazy"></a><p>IDIOTAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/QUE PASO AYER.jpg" alt="AHS" loading="lazy"></a><p>QUE PASO AYER</p></div>
+        </div>
+    </section>
 
-        
-        
-        
-        
+    <!-- ========== ROMANCE ========== -->
+    <section class="genero" id="romance">
+        <h2>Romance</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/after.html"><img src="img peliculas/after-serie-after-1-edicion-actualizada.jpg" alt="AHS" loading="lazy"></a><p>AFTER SAGA (5 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas/culpa.html"><img src="img peliculas/culpa 2.jpg" alt="AHS" loading="lazy"></a><p>CULPA MIA (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/365 dias.html"><img src="img peliculas/365 dias.webp" alt="AHS" loading="lazy"></a><p>365 DIAS (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/romper el circulo.html"><img src="img peliculas/romper el circulo.jpg" alt="AHS" loading="lazy"></a><p>ROMPER EL CIRCULO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/crepusculo.html"><img src="IMAGEN PELICULAS 2/crepusculo.webp" alt="AHS" loading="lazy"></a><p>CREPUSCULO (5 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/cumbres borrascosas.html"><img src="IMAGEN PELICULAS 2/cumbres.jpg" alt="AHS" loading="lazy"></a><p>CUMBRES BORRASCOSAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/a dos metros de ti.html"><img src="IMAGEN PELICULAS 2/a dos metros de ti.jpg" alt="AHS" loading="lazy"></a><p>A DOS METROS DE TI</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/amor fuera de tiempo.html"><img src="IMAGEN PELICULAS 2/amor fuera de tiempo.jpg" alt="AHS" loading="lazy"></a><p>AMOR FUERA DE TIEMPO (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/mi año en oxford.html"><img src="IMAGEN PELICULAS 2/mi año en oxford.jpg" alt="AHS" loading="lazy"></a><p>MI AÑO EN OXFORD</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/50 sombras de grey.html"><img src="IMAGEN PELICULAS 2/50 sombras de grey.jpg" alt="AHS" loading="lazy"></a><p>50 SOMBRAS DE GREY (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/a traves de mi ventana.html"><img src="IMAGEN PELICULAS 2/a traves de mi ventana.jpg" alt="AHS" loading="lazy"></a><p>A TRAVES DE MI VENTANA (3 PELICULA)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/FLIPPED.jpg" alt="AHS" loading="lazy"></a><p>FPLIPPED</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL STAND.jpg" alt="AHS" loading="lazy"></a><p>EL STAND DE LOS BESOS (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/MAS ALLA DE LOS RELFECTORES.jpg" alt="AHS" loading="lazy"></a><p>MAS ALLA DE LOS REFLECTORES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/MUEJ BONITA.jpg" alt="AHS" loading="lazy"></a><p>MUJER BONITA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/VOTOS.jpg" alt="AHS" loading="lazy"></a><p>VOTOS DE AMOR</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/con todos.jpg" alt="AHS" loading="lazy"></a><p>CON TODOS MENOS CONTIGO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/aunque nuestro amor se desvanesca.jpg" alt="AHS" loading="lazy"></a><p>AUNQUE NUESTRO AMOR SE DESVANEZCA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/diario de un apsion.jpg" alt="AHS" loading="lazy"></a><p>DIARIO DE UNA PASION</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/me has robado el corazon.jpg" alt="AHS" loading="lazy"></a><p>ME HAS ROBADO EL CORAZON</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/no te olvidare.jpg" alt="AHS" loading="lazy"></a><p>NO TE OLVIDARE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/ASCENSO.jpg" alt="AHS" loading="lazy"></a><p>ASCENSO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/TITANIC.jpg" alt="AHS" loading="lazy"></a><p>TITANIC</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/UN ESPACIO.jpg" alt="AHS" loading="lazy"></a><p>UN ESPACIO ENTRE NOSOTROS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/FLOAT.jpg" alt="AHS" loading="lazy"></a><p>FLOAT</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BEATIFUL.jpg" alt="AHS" loading="lazy"></a><p>BEAUTIFUL DISASTER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL LIMITE DEL  PLCAER.jpg" alt="AHS" loading="lazy"></a><p>EL LIMITE DEL PLACER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LONDON.jpg" alt="AHS" loading="lazy"></a><p>YOUR FAULT LONDON</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/BOULEVARD.jpg" alt="AHS" loading="lazy"></a><p>BOULEVARD</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MARFIL.jpg" alt="AHS" loading="lazy"></a><p>ENFRENTADOS MARFIL</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/CORAZON.jpg" alt="AHS" loading="lazy"></a><p>TU CORAZÓN SE ROMPERA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/SOLO POR UNA NOCHE.jpg" alt="AHS" loading="lazy"></a><p>SOLO POR UNA NOCHE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA HIPOTESIS DEL AMOR.jpg" alt="AHS" loading="lazy"></a><p>LA HIPOTESIS DEL AMOR</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MENSAJE.jpg" alt="AHS" loading="lazy"></a><p>MENSAJE DE VOZ PARA ISABELLE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/VELOCIDAD.jpg" alt="AHS" loading="lazy"></a><p>VELOCIDAD Y DESEO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/PERFECTOS MENTIROSOS.jpg" alt="AHS" loading="lazy"></a><p>PERFECTOS MENTIROSOS</p></div>
+        </div>
+    </section>
 
-        
-        
-        
+    <!-- ========== DRAMA ========== -->
+    <section class="genero" id="drama">
+        <h2>Drama</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas 2/la ballena.html"><img src="IMAGEN PELICULAS 2/la ballena.jpg" alt="AHS" loading="lazy"></a><p>LA BALLENA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/la sociedad de las nieves.html"><img src="IMAGEN PELICULAS 2/la sociedad de las nieves.jpg" alt="AHS" loading="lazy"></a><p>LA SOCIEDAD DE LAS NIEVES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/lamboghini.html"><img src="IMAGEN PELICULAS 2/lambo.jpg" alt="AHS" loading="lazy"></a><p>LAMBORGHINI</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/la ultima cena.html"><img src="IMAGEN PELICULAS 2/la ultima cena.jpg" alt="AHS" loading="lazy"></a><p>LA ULTIMA CENA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/crash.html"><img src="IMAGEN PELICULAS 2/CRASH.jpg" alt="AHS" loading="lazy"></a><p>CRASH</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/poetas.html"><img src="IMAGEN PELICULAS 2/POETAS.webp" alt="AHS" loading="lazy"></a><p>LA SOCIEDAD DE LOS POETAS MUERTOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/CASI FAMOSOS.jpg" alt="AHS" loading="lazy"></a><p>CASI FAMOSOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/school ties.webp" alt="AHS" loading="lazy"></a><p>SCHOOL TIES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BENJAMIN.jpg" alt="AHS" loading="lazy"></a><p>EL CURIOSO CASO DE BENJAMIN BUTTON</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/THE TALE.jpg" alt="AHS" loading="lazy"></a><p>THE TALE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/UNA PARTE DE TI.jpg" alt="AHS" loading="lazy"></a><p>UNA PARTE DE TI</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/DESDE MI CIELO.jpg" alt="AHS" loading="lazy"></a><p>DESDE MI CIELO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LAS VENTAJAS.jpg" alt="AHS" loading="lazy"></a><p>LAS VENTAJAS DE SER INVISIBLE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/la celda de los milagros.jpg" alt="AHS" loading="lazy"></a><p>LA CELDA DE LOS MILAGROS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/better days.jpg" alt="AHS" loading="lazy"></a><p>BETTER DAYS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/familia en renta.jpg" alt="AHS" loading="lazy"></a><p>FAMILIA EN RENTA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/patada.jpg" alt="AHS" loading="lazy"></a><p>SI PUDIERA TE DIERA UNA PATADA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/UN MONSTRUO VIENE A VERME.jpg" alt="AHS" loading="lazy"></a><p>UN MONSTRUO VIENE A VERME</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/CODA.jpg" alt="AHS" loading="lazy"></a><p>CODA SEÑALES DEL CORAZON</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/EN BUSCA DEL DESTINO.jpg" alt="AHS" loading="lazy"></a><p>EN BUSCA DEL DESTINO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/CHUCK.jpg" alt="AHS" loading="lazy"></a><p>LA VIDA DE CHUCK</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MI QUERIDA SEÑORITA.jpg" alt="AHS" loading="lazy"></a><p>MI QUERIDA SEÑORITA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/THE FALLOUT.jpg" alt="AHS" loading="lazy"></a><p>THE FALLOUT</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/EL PLACER.jpg" alt="AHS" loading="lazy"></a><p>EL PLACER ES MIO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/UN HIJO.jpg" alt="AHS" loading="lazy"></a><p>UN HIJO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LOS MEJORES.jpg" alt="AHS" loading="lazy"></a><p>LOS MEJORES AÑOS DE NUESTRA VIDA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MILITIA.jpg" alt="AHS" loading="lazy"></a><p>THE MILITIA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/POSIBLE.jpg" alt="AHS" loading="lazy"></a><p>AMOR POSIBLE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/SUEÑO.jpg" alt="AHS" loading="lazy"></a><p>SUEÑOS DE LIBERTAD</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/HAMNET.jpg" alt="AHS" loading="lazy"></a><p>HAMNET</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/LA BOLA NEGRA.jpg" alt="AHS" loading="lazy"></a><p>LA BOLA NEGRA</p></div>
+        </div>
+    </section>
 
+    <!-- ========== GUERRA E HISTORIA ========== -->
+    <section class="genero" id="guerra-historia">
+        <h2>Guerra e historia</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/oppenheimer.html"><img src="img peliculas/openheimer.jpg" alt="AHS" loading="lazy"></a><p>OPPENHEIMER</p></div>
+            <div class="soporte"><a href="descripcion peliculas/prisionero de guerra.html"><img src="img peliculas/prisionero de guerra.jpg" alt="AHS" loading="lazy"></a><p>PRISIONERO DE GUERRA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/el hombre del norte.html"><img src="IMAGEN PELICULAS 2/el hombre del norte.jpg" alt="AHS" loading="lazy"></a><p>EL HOMBRE DEL NORTE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/gladiator.html"><img src="IMAGEN PELICULAS 2/Gladiator-368149580-large.jpg" alt="AHS" loading="lazy"></a><p>GLADIADOR (2 PELICULAS) </p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/tropa de heroes.jpg" alt="AHS" loading="lazy"></a><p>TROPA DE HEROES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/fury.jpg" alt="AHS" loading="lazy"></a><p>FURY</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/rescantando al soldadop.jpg" alt="AHS" loading="lazy"></a><p>RESCATANDO AL SOLDADO RYAN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/el ultimo duelo.jpg" alt="AHS" loading="lazy"></a><p>EL ULTIMO DUELO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/TROYA.jpg" alt="AHS" loading="lazy"></a><p>TROYA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/DUNKERQUE.jpg" alt="AHS" loading="lazy"></a><p>DUNKERQUE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/NUREMBERG.jpg" alt="AHS" loading="lazy"></a><p>NUREMBERG</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/MALDITOS BASTARDOS.jpg" alt="AHS" loading="lazy"></a><p>MALDITOS BASTARDOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 6/CIVIL WAR.jpg" alt="AHS" loading="lazy"></a><p>CIVIL WAR</p></div>
+        </div>
+    </section>
 
-        
-        
-        
-        
-        
-        
-        
-    
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+    <!-- ========== DEPORTES ========== -->
+    <section class="genero" id="deportes">
+        <h2>Deportes</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/creed.html"><img src="img peliculas/creed.jpg" alt="AHS" loading="lazy"></a><p>CREED (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/f1.html"><img src="IMAGEN PELICULAS 2/f1.jpg" alt="AHS" loading="lazy"></a><p>FORMULA 1</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/un sueño posible.html"><img src="IMAGEN PELICULAS 2/UN SUENO POSIBLE.jpg" alt="AHS" loading="lazy"></a><p>UN SUEÑO POSIBLE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/MARTY SUPREM,E.jpg" alt="AHS" loading="lazy"></a><p>MARTY SUPREME</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/dreamer.jpg" alt="AHS" loading="lazy"></a><p>DREAMER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/rocky.jpg" alt="AHS" loading="lazy"></a><p>ROCKY (6 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/juego de honor.jpg" alt="AHS" loading="lazy"></a><p>JUEGO DE HONOR</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/PASION.jpg" alt="AHS" loading="lazy"></a><p>PASION POR EL TRIUNFO</p></div>
+        </div>
+    </section>
 
-    
-        
-        
-        
-        
+    <!-- ========== ANIMACIÓN Y FAMILIA ========== -->
+    <section class="genero" id="animacion-familia">
+        <h2>Animación y familia</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas/coraline.html"><img src="img peliculas/coraline.webp" alt="AHS" loading="lazy"></a><p>CORALINE</p></div>
+            <div class="soporte"><a href="descripcion peliculas/sonic.html"><img src="img peliculas/SONIC.jpg" alt="AHS" loading="lazy"></a><p>SONIC (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas/la bella y la bestia.html"><img src="img peliculas/LA BELLA  Y LA BESTIA.jpg" alt="AHS" loading="lazy"></a><p>LA BELLA Y LA BESTIA</p></div>
+            <div class="soporte"><a href="descripcion peliculas/alvin y las ardillas.html"><img src="img peliculas/alvin.jpg" alt="AHS" loading="lazy"></a><p>ALVIN Y LAS ARDILLAS</p></div>
+            <div class="soporte"><a href="descripcion peliculas/goat.html"><img src="img peliculas/goat.jpg" alt="AHS" loading="lazy"></a><p>GOAT</p></div>
+            <div class="soporte"><a href="descripcion peliculas/guerreras kpop.html"><img src="img peliculas/guerreras k pop.jpg" alt="AHS" loading="lazy"></a><p>LAS GUERRERAS KPOP</p></div>
+            <div class="soporte"><a href="descripcion peliculas/minecraft.html"><img src="img peliculas/minecraft.jpg" alt="AHS" loading="lazy"></a><p>MINECRAFT</p></div>
+            <div class="soporte"><a href="descripcion peliculas/willy wonka.html"><img src="img peliculas/wonka.jpg" alt="AHS" loading="lazy"></a><p>WILLY WONKA</p></div>
+            <div class="soporte"><a href="descripcion peliculas/como entrear a tu dragon.html"><img src="img peliculas/dragon.jpg" alt="AHS" loading="lazy"></a><p>COMO ENTRENAR A TU DRAGON</p></div>
+            <div class="soporte"><a href="descripcion peliculas/charlie y la fabrica de chocolate.html"><img src="img peliculas/CHARLIE.jpg" alt="AHS" loading="lazy"></a><p>CHARLIE Y LA FABRICA DE CHOCOLATE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/nuemro 9.html"><img src="IMAGEN PELICULAS 2/9.jpg" alt="AHS" loading="lazy"></a><p>NUMERO 9</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/mi amigo el gigante.html"><img src="IMAGEN PELICULAS 2/mi buen amigo el gigante.jpg" alt="AHS" loading="lazy"></a><p>MI BUEN AMIGO EL GIGANTE</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/pinocho.html"><img src="IMAGEN PELICULAS 2/pinocho.jpg" alt="AHS" loading="lazy"></a><p>PINOCHO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/la novia cadaver.html"><img src="IMAGEN PELICULAS 2/la novia cadaver.jpg" alt="AHS" loading="lazy"></a><p>LA NOVIA CADAVER</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/lilo and stich.html"><img src="IMAGEN PELICULAS 2/lilo.jpeg" alt="AHS" loading="lazy"></a><p>LILO AND STITCH</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/la dama y el vagabundo.html"><img src="IMAGEN PELICULAS 2/la dama y el vagabundo.jpg" alt="AHS" loading="lazy"></a><p>LA DAMA Y EL VAGABUNDO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/LILO LILO COCODRILO.jpg" alt="AHS" loading="lazy"></a><p>LILO LILO COCODRILO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/SUPERNIÑOS.jpg" alt="AHS" loading="lazy"></a><p>SUPERNIÑOS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL GATO.jpg" alt="AHS" loading="lazy"></a><p>EL GATO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/MUALN.jpg" alt="AHS" loading="lazy"></a><p>MULAN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/pequeños guerreros.webp" alt="AHS" loading="lazy"></a><p>PEQUEÑOS GUERREROS</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/pequeños invasores.jpg" alt="AHS" loading="lazy"></a><p>PEQUEÑOS INVASORES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/padigton.jpg" alt="AHS" loading="lazy"></a><p>PADDINGTON (3 PELICULA)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/DESCENDIENTES.webp" alt="AHS" loading="lazy"></a><p>DESCENDIENTES (4 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/LA RAZON DE ESTAR CONTIGO.jpg" alt="AHS" loading="lazy"></a><p>LA RAZON DE ESTAR CONTIGO (2 PELICULAS)</p></div>
+        </div>
+    </section>
 
+    <!-- ========== MUSICALES ========== -->
+    <section class="genero" id="musicales">
+        <h2>Musicales</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas 2/wicked.html"><img src="IMAGEN PELICULAS 2/wicked.jpg" alt="AHS" loading="lazy"></a><p>WICKED (2 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/betterman.html"><img src="IMAGEN PELICULAS 2/betterman.jpg" alt="AHS" loading="lazy"></a><p>BETTERMAN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/los miserables.html"><img src="IMAGEN PELICULAS 2/los miserables.jpg" alt="AHS" loading="lazy"></a><p>LOS MISERABLES</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 2/step up.jpg" alt="AHS" loading="lazy"></a><p>STEP UP (6 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/HIG SCHOOL.jpg" alt="AHS" loading="lazy"></a><p>HIGH SCHOOL MUSICAL (3 PELICULAS)</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/EL GRAN SHOWMAN.jpg" alt="AHS" loading="lazy"></a><p>EL GRAN SHOWMAN</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/MAMMA MIA.jpg" alt="AHS" loading="lazy"></a><p>MAMMA MIA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 5/MICHAEL.jpg" alt="AHS" loading="lazy"></a><p>MICHAEL</p></div>
+        </div>
+    </section>
 
+    <!-- ========== DOCUMENTALES ========== -->
+    <section class="genero" id="documentales">
+        <h2>Documentales</h2>
+        <div class="contenedor-principal">
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/BTS EL REGRESO.jpg" alt="AHS" loading="lazy"></a><p>BTS EL REGRESO</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 3/CLEOPATRA.jpg" alt="AHS" loading="lazy"></a><p>EL ULTIMO SECRETO DE CLEOPATRA</p></div>
+            <div class="soporte"><a href="descripcion peliculas 2/GFDHEH.html"><img src="IMAGEN PELICULAS 4/secretos del deporte.jpg" alt="AHS" loading="lazy"></a><p>SECRETOS DEL DEPORTE EL TIROTEO</p></div>
+        </div>
+    </section>
 
-
-
-
-
-
-        
-
-
-
-
-        
-        
-
-
-
-        
-
-
-        
-
-
-
-
-
-
-
-
-
-
-
-        
-        
-        
-
-
-
-
-
-        
-
-
-
-        
-
-
-
-        
-    </div>
-        
+    <p id="sinResultados">No se encontró ninguna película con ese nombre.</p>
 
 <script>
         
-        // Búsqueda más eficiente
+        // Búsqueda: filtra las películas y esconde los géneros que se quedan vacíos
         function filtrarSeries() {
-            const input = document.getElementById('inputBusqueda').value.toLowerCase();
-            const series = document.querySelectorAll('.soporte');
-            series.forEach(serie => {
-                const nombreSerie = serie.querySelector('p').innerText.toLowerCase();
-                serie.style.display = nombreSerie.includes(input) ? "flex" : "none";
+            const input = document.getElementById('inputBusqueda').value.trim().toLowerCase();
+            let total = 0;
+            document.querySelectorAll('.genero').forEach(genero => {
+                let visibles = 0;
+                genero.querySelectorAll('.soporte').forEach(serie => {
+                    const coincide = serie.querySelector('p').textContent.toLowerCase().includes(input);
+                    serie.style.display = coincide ? "flex" : "none";
+                    if (coincide) visibles++;
+                });
+                genero.style.display = visibles ? "" : "none";
+                genero.querySelector('h2 span').textContent = `(${visibles})`;
+                document.querySelector(`.menu-generos a[href="#${genero.id}"]`).style.display = visibles ? "" : "none";
+                total += visibles;
             });
+            document.getElementById('sinResultados').style.display = total ? "none" : "block";
         }
+
+        // Pone al lado de cada género cuántos títulos tiene (se actualiza solo al agregar más)
+        document.querySelectorAll('.genero').forEach(genero => {
+            const cantidad = genero.querySelectorAll('.soporte').length;
+            genero.querySelector('h2').insertAdjacentHTML('beforeend', ` <span>(${cantidad})</span>`);
+        });
+
         // Control del Cargador: Usamos DOMContentLoaded en lugar de load
         // Esto hace que el loader desaparezca en cuanto el HTML esté listo, sin esperar a los posters
         document.addEventListener('DOMContentLoaded', () => {
